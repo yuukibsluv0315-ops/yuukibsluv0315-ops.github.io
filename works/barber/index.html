@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAIR ●●●●｜札幌・●●の理容室</title>
+  <meta name="description" content="札幌市●●区●●の理容室 HAIR ●●●●。マンツーマン接客で、個室のようなくつろげる空間。予約優先・お気軽にお電話ください。駐車場あり。">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    :root {
+      --red: #9e1b22;
+      --red-deep: #6e1016;
+      --red-bright: #d8262f;
+      --black: #141212;
+      --char: #1f1c1c;
+      --paper: #f6f1ea;
+      --bg: var(--paper);
+      --surface: #ffffff;
+      --ink: #1d1a1a;
+      --muted: #6c6460;
+      --line: #e4dad0;
+      --accent: var(--red);
+      --accent-ink: #fff;
+      --accent-soft: #f6dcdc;
+      --deep: var(--black);
+      --font-head: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+      --font-en: "Bebas Neue", "Oswald", Impact, sans-serif;
+      --radius: 4px;
+    }
+    h1, h2, h3 { font-weight: 900; letter-spacing: .05em; }
+    .en { font-family: var(--font-en); font-weight: 400; letter-spacing: .06em; }
+
+    /* ヘッダー（黒） */
+    .site-header { background: color-mix(in srgb, var(--black) 92%, transparent); color: #fff; }
+    .site-header.is-scrolled { border-color: #000; }
+    .brand__mark { font-family: var(--font-en); font-size: 1.7rem; letter-spacing: .08em; line-height: 1; }
+    .brand__mark i { font-style: normal; color: var(--red-bright); }
+    .brand__sub { color: #b9b0aa; letter-spacing: .2em; margin-top: 4px; }
+    .nav-toggle { color: #fff; border-color: #4a4444; }
+    .site-nav .btn { background: var(--red); border-color: var(--red); }
+    @media (max-width: 860px) { .site-nav { background: var(--black); border-color: #000; } .site-nav a:not(.btn) { border-color: #2e2a2a; } }
+
+    /* セクションの共通 */
+    .sec { padding: clamp(72px, 10vw, 128px) 0; }
+    .sec--red { background: var(--red); color: #fff; }
+    .sec--black { background: var(--black); color: #fff; }
+    .sec--paper { background: var(--paper); }
+    .head { margin-bottom: clamp(32px, 5vw, 56px); }
+    .head .en { display: block; font-size: clamp(3rem, 8vw, 5.6rem); line-height: .9; }
+    .sec--paper .head .en { color: var(--red); }
+    .sec--red .head .en { color: #fff; }
+    .sec--black .head .en { color: var(--red-bright); }
+    .head h2 { font-size: clamp(1.05rem, 2vw, 1.3rem); margin-top: 10px; letter-spacing: .14em; }
+    .head p { margin-top: 14px; max-width: 36em; opacity: .85; font-size: .95rem; }
+
+    /* ファーストビュー（赤） */
+    .fv { background: var(--red); color: #fff; position: relative; overflow: hidden; }
+    .fv::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 85% 10%, rgba(255,255,255,.10), transparent 60%), linear-gradient(180deg, transparent 60%, rgba(0,0,0,.18)); pointer-events: none; }
+    .fv__in { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); }
+    .fv__place { font-size: .85rem; font-weight: 700; letter-spacing: .24em; opacity: .9; }
+    .fv__logo { font-family: var(--font-en); font-size: clamp(4rem, 11vw, 8.6rem); line-height: .86; letter-spacing: .02em; margin: 18px 0 26px; }
+    .fv__logo span { display: block; }
+    .fv__logo span:last-child { color: var(--black); }
+    .fv__copy { font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.7; }
+    .fv__sub { margin-top: 18px; font-size: .95rem; opacity: .9; }
+    .fv__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn--white { background: #fff; color: var(--red); border-color: #fff; }
+    .btn--black { background: var(--black); color: #fff; border-color: var(--black); }
+    .btn--outline-w { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+    .fv__photo { aspect-ratio: 4 / 5; border-radius: var(--radius); --ph1: #7d141a; --ph2: #3a0a0d; --ph-ink: #fff; }
+    .fv__facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.25); }
+    .fv__facts li { padding: 18px 8px; text-align: center; font-size: .82rem; }
+    .fv__facts li + li { border-left: 1px solid rgba(255,255,255,.25); }
+    .fv__facts b { display: block; font-size: 1.05rem; }
+    @media (max-width: 760px) {
+      .fv__in { grid-template-columns: 1fr; }
+      .fv__photo { aspect-ratio: 4 / 3; }
+      .fv__facts { grid-template-columns: 1fr; }
+      .fv__facts li + li { border-left: 0; border-top: 1px solid rgba(255,255,255,.25); }
+    }
+
+    /* コンセプト（黒） */
+    .concept { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+    .concept .ph { aspect-ratio: 1; border-radius: var(--radius); --ph1: #2a2525; --ph2: #0d0b0b; --ph-ink: #fff; }
+    .concept h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.6; }
+    .concept p { margin-top: 1.2em; color: #cfc7c2; }
+    .concept__points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 32px; background: #3a3434; }
+    .concept__points li { background: var(--black); padding: 18px 12px; text-align: center; font-size: .85rem; color: #cfc7c2; }
+    .concept__points b { display: block; font-family: var(--font-en); font-size: 2rem; color: var(--red-bright); line-height: 1.1; letter-spacing: .04em; }
+    @media (max-width: 760px) { .concept { grid-template-columns: 1fr; } }
+
+    /* クーポン（赤） */
+    .coupons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .coupon { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 30px 28px; position: relative; outline: 2px dashed rgba(255,255,255,.6); outline-offset: 6px; }
+    .coupon__tag { display: inline-block; background: var(--black); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .12em; padding: 4px 12px; }
+    .coupon h3 { font-size: 1.25rem; margin-top: 14px; color: var(--red); }
+    .coupon__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; }
+    .coupon__price s { color: var(--muted); }
+    .coupon__price strong { font-family: var(--font-en); font-size: 3.2rem; line-height: 1; color: var(--red); font-weight: 400; }
+    .coupon__price small { font-weight: 700; }
+    .coupon ul { margin-top: 16px; display: grid; gap: 6px; font-size: .86rem; color: var(--muted); }
+    .coupon ul li::before { content: "― "; color: var(--red); }
+    .coupon__date { position: absolute; top: 30px; right: 28px; font-size: .75rem; color: var(--muted); }
+    @media (max-width: 760px) { .coupons { grid-template-columns: 1fr; gap: 28px; } }
+
+    /* 料金（紙色） */
+    .price { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
+    .ptable { width: 100%; border-collapse: collapse; background: #fff; }
+    .ptable th, .ptable td { padding: 16px 14px; border-bottom: 1px solid var(--line); }
+    .ptable thead th { background: var(--black); color: #fff; font-size: .82rem; letter-spacing: .1em; text-align: center; }
+    .ptable thead th:first-child { text-align: left; }
+    .ptable tbody th { text-align: left; font-weight: 700; white-space: nowrap; }
+    .ptable td { text-align: center; font-family: var(--font-en); font-size: 1.55rem; letter-spacing: .04em; line-height: 1; }
+    .ptable td small { font-family: var(--font-head); font-size: .75rem; margin-left: 2px; }
+    .ptable tbody tr:first-child td:first-of-type { color: var(--red); }
+    .ptable-note { margin-top: 14px; display: grid; gap: 4px; font-size: .82rem; color: var(--muted); }
+    .student { background: var(--red); color: #fff; padding: 30px 28px; border-radius: var(--radius); }
+    .student .en { font-size: 2.6rem; line-height: 1; }
+    .student h3 { font-size: 1.15rem; margin-top: 6px; }
+    .student p { font-size: .84rem; opacity: .9; margin-top: 8px; }
+    .student dl { margin: 20px 0 0; }
+    .student dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.3); }
+    .student dt { font-weight: 700; }
+    .student dd { margin: 0; font-family: var(--font-en); font-size: 1.8rem; line-height: 1; }
+    .student dd small { font-family: var(--font-head); font-size: .75rem; }
+    @media (max-width: 760px) { .price { grid-template-columns: 1fr; } .ptable th, .ptable td { padding: 14px 8px; } .ptable td { font-size: 1.35rem; } }
+
+    /* お知らせ（黒） */
+    .news2 { border-top: 1px solid #3a3434; max-width: 860px; }
+    .news2 article { display: grid; grid-template-columns: 8em 1fr; gap: 6px 24px; padding: 24px 0; border-bottom: 1px solid #3a3434; }
+    .news2 time { font-family: var(--font-en); font-size: 1.3rem; color: var(--red-bright); letter-spacing: .06em; }
+    .news2 h3 { font-size: 1.05rem; }
+    .news2 p { grid-column: 2; color: #cfc7c2; font-size: .9rem; }
+    @media (max-width: 600px) { .news2 article { grid-template-columns: 1fr; } .news2 p { grid-column: 1; } }
+
+    /* 営業時間・アクセス（紙色） */
+    .access { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
+    .hours { background: #fff; border-top: 4px solid var(--red); }
+    .hours div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+    .hours dt { font-weight: 700; }
+    .hours dd { margin: 0; }
+    .hours .is-off dd { color: var(--red); font-weight: 700; }
+    .hours small { display: block; color: var(--muted); font-size: .8rem; }
+    .addr { margin-top: 24px; display: grid; gap: 8px; font-size: .95rem; }
+    .addr b { display: inline-block; min-width: 5em; color: var(--red); }
+    .access .ph { aspect-ratio: 4 / 3.4; border-radius: var(--radius); }
+    @media (max-width: 760px) { .access { grid-template-columns: 1fr; } .hours div { grid-template-columns: 7.5em 1fr; padding: 16px; } }
+
+    /* Instagram・LINE（黒） */
+    .sns { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
+    .igrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .igrid .ph { aspect-ratio: 1; border-radius: 0; --ph1: #2a2525; --ph2: #0d0b0b; --ph-ink: #fff; }
+    .sns__box { border: 1px solid #3a3434; padding: 28px; }
+    .sns__box + .sns__box { margin-top: 16px; }
+    .sns__box h3 { font-size: 1.1rem; }
+    .sns__box p { color: #cfc7c2; font-size: .88rem; margin: 8px 0 18px; }
+    .btn--ig { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); border: 0; color: #fff; }
+    @media (max-width: 760px) { .sns { grid-template-columns: 1fr; } }
+
+    /* 予約（赤） */
+    .reserve { text-align: center; }
+    .reserve .head { margin-bottom: 20px; }
+    .reserve__tel { display: inline-block; font-family: var(--font-en); font-size: clamp(3rem, 9vw, 5.4rem); line-height: 1; letter-spacing: .04em; color: #fff; text-decoration: none; margin: 10px 0 6px; }
+    .reserve p { opacity: .9; }
+    .reserve .btn { margin-top: 26px; }
+
+    .site-footer { background: var(--black); color: #9d9590; }
+    .site-footer .brand__mark { color: #fff; }
+    .mobile-bar { grid-template-columns: 1fr; }
+    .mobile-bar a.is-primary { background: var(--red); font-size: 1rem; letter-spacing: .1em; }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="m-scissors" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <circle cx="62" cy="142" r="22"/><circle cx="138" cy="142" r="22"/>
+    <path d="M76 126 L150 30"/><path d="M124 126 L50 30"/>
+  </symbol>
+</svg>
+
+<div class="sample-note"></div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="#top" aria-label="HAIR ●●●● トップへ">
+      <span class="brand__mark">HAIR ●●●●● <i>●●●●</i></span>
+      <span class="brand__sub">札幌・●●の理容室</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>メニュー
+    </button>
+    <nav id="nav" class="site-nav" aria-label="ページ内メニュー">
+      <a href="#coupon">クーポン</a>
+      <a href="#price">料金表</a>
+      <a href="#news">お知らせ</a>
+      <a href="#access">営業時間・アクセス</a>
+      <a class="btn btn--sm" href="tel:0">電話で予約</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="fv">
+    <div class="wrap fv__in">
+      <div>
+        <p class="fv__place">SAPPORO · ●●●● ／ 理容室</p>
+        <h1 class="fv__logo" aria-label="HAIR ●●●●"><span>HAIR ●●●●●</span><span>●●●●</span></h1>
+        <p class="fv__copy"><span class="nb">マンツーマン接客で、</span><br><span class="nb">個室のようなくつろげる空間。</span></p>
+        <p class="fv__sub">完全予約制ではありませんが、予約優先になります。お気軽にお電話下さい。</p>
+        <div class="fv__cta">
+          <a class="btn btn--white" href="tel:0">電話で予約する</a>
+          <a class="btn btn--outline-w" href="#coupon">クーポンを見る</a>
+        </div>
+      </div>
+      <div class="ph fv__photo" data-label="PHOTO — 店内・椅子のお写真">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#m-scissors" x="100" y="150" width="200" height="200" opacity=".35"/></svg>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="fv__facts">
+        <li><b>火〜金 9:00–19:00</b>土日祝 9:00–18:00</li>
+        <li><b>月曜・第3火曜 定休</b>火曜も営業しています</li>
+        <li><b>駐車場あり</b>●●4条3丁目バス停 徒歩1分</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--black" id="concept">
+    <div class="wrap concept">
+      <div class="ph reveal" data-label="PHOTO — 理容師・道具のお写真">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#m-scissors" x="120" y="110" width="160" height="160" opacity=".3"/></svg>
+      </div>
+      <div class="reveal">
+        <div class="head"><span class="en">Concept</span></div>
+        <h3>自分だけの時間を、<br>ゆっくりと。</h3>
+        <p>理容師ひとりのお店なので、最初から最後まで、同じ理容師が担当します。椅子は2台だけ。まわりを気にせず、個室のような空間で、くつろいでお過ごしください。</p>
+        <p>いつもの髪型の相談も、ちょっとした世間話も。通うほどに、気楽に話せるお店でありたいと思っています。</p>
+        <ul class="concept__points">
+          <li><b>1 on 1</b>マンツーマン接客</li>
+          <li><b>2</b>椅子は2台だけ</li>
+          <li><b>P</b>駐車場あり</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--red" id="coupon">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="en">Coupon</span>
+        <h2>クーポン・割引情報</h2>
+        <p>電話予約のときに「クーポン見ました」とお伝えいただくか、ご来店のときにこの画面をお見せください。</p>
+      </div>
+      <div class="coupons">
+        <article class="coupon reveal">
+          <span class="coupon__tag">新規のお客さま・平日限定</span>
+          <h3>お会計から 1,000円引き</h3>
+          <div class="coupon__price"><strong>−1,000</strong><small>円</small></div>
+          <ul>
+            <li>平日限定・はじめてご来店のお客さま</li>
+            <li>ほかの割引・サービス（学割など）との併用はできません</li>
+          </ul>
+        </article>
+        <article class="coupon reveal">
+          <span class="coupon__tag">65歳以上の方・平日限定</span>
+          <h3>一般カットが平日お得に</h3>
+          <div class="coupon__price"><s>4,000円</s><strong>3,400</strong><small>円</small></div>
+          <ul>
+            <li>顔剃りなしは 2,700円（通常 3,500円）</li>
+            <li>土・日曜・祝日は通常料金です</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper" id="price">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="en">Price List</span>
+        <h2>料金表</h2>
+      </div>
+      <div class="price">
+        <div class="reveal">
+          <table class="ptable">
+            <thead><tr><th scope="col">カット</th><th scope="col">顔剃りあり</th><th scope="col">顔剃りなし</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">一般</th><td>4,000<small>円</small></td><td>3,500<small>円</small></td></tr>
+              <tr><th scope="row">大・専門学生</th><td>3,700<small>円</small></td><td>3,000<small>円</small></td></tr>
+              <tr><th scope="row">高校生</th><td>3,400<small>円</small></td><td>2,700<small>円</small></td></tr>
+              <tr><th scope="row">中学生</th><td>3,200<small>円</small></td><td>2,500<small>円</small></td></tr>
+              <tr><th scope="row">小学生</th><td>3,000<small>円</small></td><td>2,400<small>円</small></td></tr>
+            </tbody>
+          </table>
+          <div class="ptable-note">
+            <p>顔剃りあり: シャンプー／カット／顔剃り／セット</p>
+            <p>顔剃りなし: シャンプー／カット／セット</p>
+            <p>料金・メニューは変更となる場合があります。</p>
+          </div>
+        </div>
+        <aside class="student reveal">
+          <span class="en">Student</span>
+          <h3>学割カット＆ブロー</h3>
+          <p>カット・セットのみ（シャンプー・顔剃りなし）。割引クーポンの対象外です。</p>
+          <dl>
+            <div><dt>大学生</dt><dd>2,700<small>円</small></dd></div>
+            <div><dt>高校生</dt><dd>2,400<small>円</small></dd></div>
+            <div><dt>中学生</dt><dd>2,300<small>円</small></dd></div>
+            <div><dt>小学生</dt><dd>2,200<small>円</small></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--black" id="news">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="en">News</span>
+        <h2>お知らせ</h2>
+      </div>
+      <div class="news2 reveal">
+        <article>
+          <time datetime="2025-04-02">2025.04.02</time>
+          <h3>平日はお得なサービス</h3>
+          <p>新規のお客さま、65歳以上のお客さまは、平日にお得なサービスをやっています。くわしくはクーポン・割引情報をご覧ください。学生さん向けに、カット＆ブローのお得な料金もありますよ。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper" id="access">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="en">Access</span>
+        <h2>営業時間・アクセス</h2>
+      </div>
+      <div class="access">
+        <div class="reveal">
+          <dl class="hours">
+            <div><dt>火曜〜金曜</dt><dd>9:00〜19:00</dd></div>
+            <div><dt>土曜・日曜・祝日</dt><dd>9:00〜18:00</dd></div>
+            <div class="is-off"><dt>定休日</dt><dd>毎週月曜日・第3火曜日<small>第3火曜日以外の火曜日は営業しています</small></dd></div>
+          </dl>
+          <div class="addr">
+            <p><b>住所</b>札幌市内（住所は伏せています）</p>
+            <p><b>電話</b><a href="tel:0">011-●●●-●●●●</a></p>
+            <p><b>バス</b>●●4条3丁目バス停から徒歩約1分</p>
+            <p><b>駐車場</b>あり</p>
+          </div>
+        </div>
+        <div class="ph ph--4 reveal" data-label="MAP — Google マップが入ります">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#fff" stroke-opacity=".85" stroke-linecap="round" fill="none">
+              <path d="M-10 210 L410 180" stroke-width="16"/><path d="M140 -10 L165 350" stroke-width="12"/>
+              <path d="M300 -10 L285 350" stroke-width="8"/><path d="M-10 90 L410 70" stroke-width="6"/>
+            </g>
+            <g transform="translate(228 128)"><path d="M0 44 C-22 16 -22 -22 0 -22 C22 -22 22 16 0 44Z" fill="#9e1b22"/><circle r="7" fill="#fff"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--black" id="sns">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="en">Instagram</span>
+        <h2>最新のスタイルやお店の雰囲気はこちら</h2>
+      </div>
+      <div class="sns">
+        <div class="igrid reveal">
+          <div class="ph" data-label="STYLE"></div><div class="ph" data-label="STYLE"></div><div class="ph" data-label="SHOP"></div>
+          <div class="ph" data-label="SHOP"></div><div class="ph" data-label="STYLE"></div><div class="ph" data-label="STYLE"></div>
+        </div>
+        <div class="reveal">
+          <div class="sns__box">
+            <h3>Instagram</h3>
+            <p>カットスタイルや、お店の様子を載せています。</p>
+            <a class="btn btn--ig" href="#sns">Instagramを見る</a>
+          </div>
+          <div class="sns__box">
+            <h3>公式LINE</h3>
+            <p>お店からのお知らせなどはこちら。</p>
+            <a class="btn btn--line" href="#sns">公式LINEを見る</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--red reserve" id="reserve">
+    <div class="wrap reveal">
+      <div class="head"><span class="en">Reservation</span><h2>ご予約・お問い合わせ</h2></div>
+      <a class="reserve__tel" href="tel:0">011-●●●-●●●●</a>
+      <p>完全予約制ではありませんが、予約優先になります。<br>お電話でお気軽にお問い合わせください。</p>
+      <a class="btn btn--black" href="tel:0">電話で予約する</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <a class="brand" href="#top"><span class="brand__mark">HAIR ●●●●● <i>●●●●</i></span><span class="brand__sub">札幌・●●の理容室</span></a>
+    <p>© HAIR ●●●●</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="is-primary" href="tel:0">電話で予約する　011-●●●-●●●●</a>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

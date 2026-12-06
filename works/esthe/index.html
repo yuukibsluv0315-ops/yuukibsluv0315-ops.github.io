@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>水輪 MIZUWA — private skin atelier｜フェイシャル・まつげ</title>
+<meta name="description" content="水輪（みずわ）— 完全個室・一日四名までのプライベートエステ。フェイシャルとまつげ。架空のお店のコンセプト作品です。Concept work by yuki web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&family=Shippori+Mincho+B1:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+<style>
+:root{
+  --bg:#E6E3DE; --paper:#F2F0EC; --sand:#D9CBB6; --sand-d:#BFAE95; --blue:#A9BDC6; --blue-d:#6E8691;
+  --ink:#2B2E2C; --mute:#76776F; --line:rgba(43,46,44,.18);
+  --jp:'Shippori Mincho B1',serif; --en:'Cormorant Garamond',serif; --sans:'Zen Kaku Gothic New',sans-serif; --lab:'Jost',sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.9;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+.jp{font-family:var(--jp);font-weight:500;letter-spacing:.08em}
+.en{font-family:var(--en);font-style:italic;font-weight:300;letter-spacing:0}
+.lab{font-family:var(--lab);font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.num{font-family:var(--en);font-weight:300;font-variant-numeric:lining-nums tabular-nums;letter-spacing:0}
+.mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.mask>span{display:block;will-change:transform}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);opacity:0;transition:color .6s,background-color .6s,padding .6s}
+.nav.solid{background:rgba(230,227,222,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 rgba(43,46,44,.08)}
+.logo{display:flex;align-items:baseline;gap:12px}
+.logo b{font-family:var(--jp);font-weight:600;font-size:19px;letter-spacing:.2em}
+.logo i{font-family:var(--lab);font-style:normal;font-size:10px;letter-spacing:.34em}
+.nav__links{display:flex;gap:34px}
+.nav__links a{font-size:12px;letter-spacing:.14em;position:relative}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s}
+.nav__links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn-line{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.16em;white-space:nowrap}
+.btn-line i{width:7px;height:7px;border-radius:50%;background:#06C755;box-shadow:0 0 0 3px rgba(6,199,85,.18)}
+.fab{display:none}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;place-items:center;pointer-events:none}
+.loader__drop{position:absolute;left:50%;top:0;width:10px;height:14px;margin-left:-5px;background:var(--blue-d);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0}
+.loader__t{position:absolute;left:0;right:0;bottom:12vh;text-align:center}
+.is-reel .loader{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.hero__frame{position:absolute;inset:0;overflow:hidden;background:var(--bg);will-change:clip-path}
+.hero__frame img,.hero__frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__frame img{opacity:0}
+.hero__frame.nogl img{opacity:1}
+.hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,46,44,.16),rgba(43,46,44,0) 26%,rgba(43,46,44,.04) 55%,rgba(43,46,44,.34));pointer-events:none}
+.hero__kanji{position:absolute;right:calc(var(--pad) + 1vw);top:13vh;height:76vh;writing-mode:vertical-rl;font-family:var(--jp);font-weight:500;font-size:clamp(110px,14.5vw,240px);line-height:1;letter-spacing:.08em;color:var(--paper);mix-blend-mode:normal;text-shadow:0 0 60px rgba(43,46,44,.12)}
+.hero__kanji .ch{display:inline-block;overflow:hidden}
+.hero__kanji .ch span{display:block}
+.hero__copy{position:absolute;left:var(--pad);bottom:13vh;color:var(--paper)}
+.hero__copy .lab{display:block;margin-bottom:22px;opacity:.9}
+.hero__copy h1{font-family:var(--jp);font-weight:500;font-size:clamp(28px,3.3vw,50px);line-height:1.55;letter-spacing:.12em}
+.hero__copy .en{display:block;font-size:clamp(18px,1.6vw,24px);margin-top:16px;opacity:.92}
+.hero__meta{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;display:flex;justify-content:space-between;color:var(--paper);opacity:.85}
+.hero__line{position:absolute;left:50%;top:50%;text-align:center;opacity:0;color:var(--ink);pointer-events:none;width:80vw}
+.hero__line .jp{font-size:clamp(26px,2.6vw,40px);letter-spacing:.16em;line-height:1.5}
+.hero__line .lab{font-size:12px}
+
+/* ---------- common section head ---------- */
+section{position:relative}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(36px,6vw,80px)}
+.head .no{font-family:var(--en);font-style:italic;font-size:22px;color:var(--blue-d)}
+.head .rule{flex:0 0 60px;height:1px;background:var(--ink);opacity:.4;transform-origin:left}
+.h2{font-family:var(--jp);font-weight:500;font-size:clamp(30px,4.4vw,66px);line-height:1.45;letter-spacing:.1em}
+.h2 .en{font-size:.55em;color:var(--blue-d);display:block;margin-top:10px;letter-spacing:.01em}
+
+/* ---------- about ---------- */
+.about{padding:clamp(120px,16vw,220px) var(--pad) clamp(100px,12vw,180px)}
+.about__big{font-family:var(--jp);font-weight:500;font-size:clamp(36px,6.6vw,104px);line-height:1.35;letter-spacing:.08em}
+.about__big em{font-style:normal;color:var(--blue-d)}
+.about__sub{max-width:520px;margin:44px 0 0 auto;font-size:15px;line-height:2.2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(70px,10vw,140px);border-top:1px solid var(--line)}
+.stat{padding:28px 0 0;border-right:1px solid var(--line);padding-left:22px}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0}
+.stat .v{display:flex;align-items:baseline;gap:8px}
+.stat .v b{font-family:var(--en);font-weight:300;font-size:clamp(70px,9vw,150px);line-height:.95;font-variant-numeric:lining-nums tabular-nums}
+.stat .v small{font-family:var(--jp);font-size:16px}
+.stat p{margin-top:10px;font-size:13px}
+.owner{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,7vw,120px);align-items:end;margin-top:clamp(110px,14vw,200px)}
+.owner__pic{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:240px 240px 0 0;clip-path:inset(100% 0 0 0)}
+.owner__pic img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.owner__txt .lab{display:block;margin-bottom:26px;color:var(--blue-d)}
+.owner__txt h3{font-family:var(--jp);font-weight:500;font-size:clamp(22px,2.2vw,32px);line-height:1.6;letter-spacing:.1em;margin-bottom:30px}
+.owner__txt p{font-size:14.5px;line-height:2.3;max-width:520px}
+.owner__sign{margin-top:34px;display:flex;align-items:baseline;gap:18px}
+.owner__sign .jp{font-size:18px}
+.owner__sign .en{font-size:20px;color:var(--mute)}
+
+/* ---------- concerns ---------- */
+.cream{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.cream__img{position:absolute;inset:0;clip-path:ellipse(9% 7% at 50% 52%);will-change:clip-path}
+.cream__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
+.cream__txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;color:var(--ink)}
+.cream__txt .lab{margin-bottom:30px}
+.cream__txt .t{font-family:var(--jp);font-weight:500;font-size:clamp(34px,5.6vw,92px);line-height:1.4;letter-spacing:.1em}
+.cream__txt .en{font-size:clamp(18px,1.8vw,26px);margin-top:20px;color:var(--blue-d)}
+.concerns{padding:0 0 clamp(100px,12vw,180px)}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);padding:clamp(100px,12vw,160px) var(--pad) 0}
+.cc__stick{position:relative;height:76vh;border-radius:20px;overflow:hidden;background:var(--sand)}
+.cc__stick figure{position:absolute;inset:0;clip-path:inset(100% 0 0 0)}
+.cc__stick figure:first-child{clip-path:inset(0)}
+.cc__stick img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.cc__stick .tag{position:absolute;left:22px;bottom:20px;z-index:3;color:var(--paper);display:flex;gap:14px;align-items:baseline}
+.cc__stick .tag b{font-family:var(--en);font-weight:300;font-size:56px;line-height:1}
+.cc__list{padding-top:6vh}
+.row{padding:8vh 0 9vh;border-top:1px solid var(--line);min-height:60vh}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .top{display:flex;justify-content:space-between;align-items:baseline}
+.row .top .num{font-size:26px;font-style:italic;color:var(--blue-d)}
+.row h3{font-family:var(--jp);font-weight:500;font-size:clamp(26px,2.8vw,42px);line-height:1.5;letter-spacing:.1em;margin:22px 0 22px}
+.row p{font-size:14.5px;line-height:2.2;max-width:480px}
+.row .rec{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:baseline;padding-top:20px;border-top:1px dashed var(--line)}
+.row .rec .jp{font-size:17px}
+.row .rec .p{font-family:var(--en);font-size:24px}
+.row .thumb{display:none}
+
+/* ---------- flow (pinned) ---------- */
+.flow{height:100vh;height:100svh;overflow:hidden;background:var(--paper);transition:none}
+.flow__in{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,90px);padding:13vh var(--pad) 9vh}
+.flow__left{display:flex;flex-direction:column;justify-content:space-between}
+.flow__count{display:flex;align-items:flex-start;gap:16px;line-height:.82}
+.roll{height:1em;overflow:hidden;display:inline-block}
+.roll>div{display:flex;flex-direction:column}
+.roll span{display:block;height:1em}
+.flow__count .big{font-family:var(--en);font-weight:300;font-size:clamp(150px,19vw,300px);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+.flow__count .of{font-family:var(--en);font-size:24px;font-style:italic;color:var(--mute);margin-top:.5em}
+.flow__name{font-family:var(--jp);font-weight:500;font-size:clamp(28px,3.4vw,52px);letter-spacing:.12em;line-height:1.4}
+.flow__name.roll,.flow__desc.roll,.flow__time.roll{height:1.4em}
+.flow__name span{height:1.4em;line-height:1.4em}
+#fTime span{height:1.4em;line-height:1.4em}
+#fNum span{line-height:1em}
+.flow__desc{font-size:14.5px;line-height:2.2;max-width:460px;height:6.6em;position:relative}
+.flow__desc p{position:absolute;inset:0;opacity:0}
+.flow__desc p:first-child{opacity:1}
+.flow__time{display:flex;gap:26px;align-items:baseline}
+.flow__time .en{font-size:22px}
+.ticks{display:flex;gap:8px;margin-top:22px}
+.ticks i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.ticks i b{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.flow__right{position:relative;border-radius:28px;overflow:hidden;background:var(--sand)}
+.flow__right figure{position:absolute;inset:0;clip-path:inset(100% 0 0 0)}
+.flow__right figure:first-child{clip-path:inset(0)}
+.flow__right img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.flow__right figure:first-child img{transform:scale(1)}
+.flow__right .cap{position:absolute;right:20px;top:18px;z-index:5;color:var(--paper)}
+
+/* ---------- menu ---------- */
+.menu{padding:clamp(120px,14vw,200px) 0 clamp(90px,10vw,150px);background:var(--bg)}
+.menu .head,.menu .h2,.menu__grid,.menu__note{margin-left:var(--pad);margin-right:var(--pad)}
+.marq{white-space:nowrap;overflow:hidden;margin:clamp(50px,7vw,90px) 0;font-family:var(--en);font-style:italic;font-weight:300;font-size:clamp(90px,14vw,230px);line-height:1;color:var(--sand-d)}
+.marq div{display:inline-block;will-change:transform}
+.marq span{padding:0 .25em}
+.marq em{font-style:normal;color:var(--blue-d);font-size:.4em;vertical-align:middle}
+.menu__grid{display:grid;grid-template-columns:1.2fr 1.05fr 1fr;gap:clamp(18px,2.4vw,40px)}
+.mcol{background:var(--paper);border-radius:22px;padding:clamp(26px,3vw,42px)}
+.mcol.dark{background:var(--ink);color:var(--paper)}
+.mcol.dark .mute{color:#B4B3AC}
+.mcol h3{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid currentColor;margin-bottom:8px}
+.mcol h3 .jp{font-size:22px}
+.mcol h3 .en{font-size:22px;opacity:.7}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.mcol.dark .item{border-color:rgba(242,240,236,.16)}
+.item:last-of-type{border-bottom:0}
+.item .n{font-family:var(--jp);font-size:15px;letter-spacing:.05em}
+.item .p{font-family:var(--en);font-size:25px;line-height:1.2;text-align:right;font-variant-numeric:lining-nums}
+.item .p small,.rec .p small{font-family:var(--jp);font-size:12px;margin-left:2px}
+.item .d{grid-column:1/-1;font-size:12.5px;line-height:1.8}
+.item .first{display:inline-block;margin-left:8px;font-size:10.5px;padding:1px 9px;border-radius:99px;background:var(--blue);color:var(--ink);letter-spacing:.1em;vertical-align:middle}
+.menu__note{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 34px;font-size:12.5px}
+.menu__note span::before{content:"— ";color:var(--blue-d)}
+
+/* ---------- first / qa ---------- */
+.first{padding:clamp(120px,14vw,200px) var(--pad);background:var(--sand)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:20px}
+.steps svg{position:absolute;left:0;top:28px;width:100%;height:2px;overflow:visible}
+.step{position:relative;padding-top:0}
+.step .dot{width:58px;height:58px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:var(--en);font-size:24px;font-style:italic;position:relative;z-index:2}
+.step h4{font-family:var(--jp);font-weight:500;font-size:19px;letter-spacing:.1em;margin:24px 0 10px}
+.step p{font-size:13px;line-height:2}
+.cancel{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:0;margin-top:clamp(80px,9vw,130px);border-top:1px solid var(--ink)}
+.cancel>div{padding:26px 22px 0 0}
+.cancel .k{font-family:var(--jp);font-size:20px}
+.cancel .v{font-family:var(--en);font-size:44px;line-height:1.1;margin-top:6px}
+.cancel .v small{font-family:var(--jp);font-size:14px}
+.qa{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(30px,6vw,100px);margin-top:clamp(100px,12vw,170px)}
+.qa__list details{border-top:1px solid rgba(43,46,44,.3)}
+.qa__list details:last-child{border-bottom:1px solid rgba(43,46,44,.3)}
+.qa__list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr 24px;align-items:baseline;padding:24px 0;font-family:var(--jp);font-size:17.5px;letter-spacing:.08em}
+.qa__list summary::-webkit-details-marker{display:none}
+.qa__list summary .q{font-family:var(--en);font-style:italic;font-size:24px;color:var(--blue-d)}
+.qa__list summary .pm{justify-self:end;font-family:var(--en);font-size:24px;transition:transform .4s}
+.qa__list details[open] .pm{transform:rotate(45deg)}
+.qa__list .a{padding:0 30px 28px 44px;font-size:14px;line-height:2.1}
+
+/* ---------- access ---------- */
+.access{padding:clamp(120px,14vw,200px) var(--pad) 0;background:var(--bg)}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
+.info dl{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--line)}
+.info dt,.info dd{padding:20px 0;border-bottom:1px solid var(--line)}
+.info dt{font-family:var(--jp);font-size:14px;color:var(--mute)}
+.info dd{font-size:14.5px;line-height:2}
+.info dd .en{font-size:22px}
+.cal{background:var(--paper);border-radius:22px;padding:clamp(24px,3vw,40px)}
+.cal__h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.cal__h .en{font-size:30px}
+.cal__g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal__g .w{font-size:11px;color:var(--mute);padding-bottom:8px}
+.cal__g .d{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-family:var(--en);font-size:19px;font-variant-numeric:lining-nums}
+.cal__g .d.off{background:var(--sand);color:var(--mute)}
+.cal__g .d.today{outline:1px solid var(--ink)}
+.cal__k{display:flex;gap:22px;margin-top:20px;font-size:12px}
+.cal__k i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sand);vertical-align:-1px;margin-right:6px}
+.reserve{text-align:center;padding:clamp(120px,14vw,200px) 0 0}
+.reserve .lab{color:var(--blue-d)}
+.reserve h2{font-family:var(--jp);font-weight:500;font-size:clamp(34px,5.4vw,84px);line-height:1.4;letter-spacing:.1em;margin:28px 0 22px}
+.reserve p{font-size:14px}
+.reserve .btn-line{margin-top:44px;padding:22px 46px;font-size:14px}
+.reserve .sub{margin-top:18px;font-size:12px}
+.word{display:flex;justify-content:space-between;margin-top:clamp(90px,10vw,140px);font-family:var(--en);font-weight:300;font-size:clamp(64px,17.6vw,300px);line-height:.8;letter-spacing:0;color:var(--ink);overflow:hidden;padding-top:.04em}
+.word span{display:block}
+.pitch{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 0 30px;margin-top:40px;border-top:1px solid var(--line);font-size:12px}
+.pitch .jp{font-size:15px;letter-spacing:.1em}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  body{font-size:13.5px}
+  .nav{padding:16px 20px}
+  .nav__links,.nav .btn-line{display:none}
+  .logo b{font-size:17px}
+  .fab{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:70;gap:8px;opacity:0;transform:translateY(20px)}
+  .fab a{flex:1;justify-content:center;padding:15px 10px}
+  .fab .ghost{flex:0 0 34%;background:rgba(242,240,236,.86);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hero__kanji{right:14px;top:96px;height:52vh;font-size:27vw}
+  .hero__copy{bottom:150px;left:20px;right:20px}
+  .hero__copy h1{font-size:25px}
+  .hero__copy .en{font-size:17px}
+  .hero__meta{bottom:96px;left:20px;right:20px;font-size:10px}
+  .hero__meta span:nth-child(2){display:none}
+  .hero__line{width:92vw}
+  .hero__line .jp{font-size:21px;letter-spacing:.12em}
+  .about{padding:110px 20px 90px}
+  .about__big{font-size:34px}
+  .h2{font-size:26px;letter-spacing:.06em}
+  .about__sub{margin-top:30px;font-size:14px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:60px}
+  .stat{padding:22px 0 22px 16px;border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-child(3){padding-left:0}
+  .stat .v b{font-size:76px}
+  .owner{grid-template-columns:1fr;margin-top:90px;gap:36px}
+  .owner__pic{border-radius:200px 200px 0 0;width:86%}
+  .cream__txt .t{font-size:25px;letter-spacing:.06em}
+  .cream__txt .en{font-size:16px}
+  .cc{grid-template-columns:1fr;padding:80px 20px 0}
+  .cc__stick{display:none}
+  .cc__list{padding-top:0}
+  .row{min-height:0;padding:44px 0 50px}
+  .row .thumb{display:block;margin-top:26px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;clip-path:inset(0 0 100% 0)}
+  .row .thumb img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+  .row h3{font-size:25px;margin:16px 0 14px}
+  .flow__in{grid-template-columns:1fr;grid-template-rows:42% 1fr;gap:20px;padding:76px 20px 104px}
+  .flow__right{order:-1;border-radius:20px}
+  .flow__count .big{font-size:110px}
+  .flow__count .of{font-size:18px}
+  .flow__name{font-size:26px}
+  .flow__desc{font-size:13.5px;height:8.4em}
+  .flow__time .en{font-size:18px}
+  .menu{padding:110px 0 90px}
+  .menu .head,.menu .h2,.menu__grid,.menu__note{margin-left:20px;margin-right:20px}
+  .marq{font-size:92px;margin:44px 0}
+  .menu__grid{grid-template-columns:1fr;gap:18px}
+  .item .n{font-size:15.5px}
+  .item .p{font-size:22px}
+  .first{padding:110px 20px}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps svg{display:none}
+  .step{display:grid;grid-template-columns:58px 1fr;gap:0 18px;padding-bottom:26px;position:relative}
+  .step::before{content:"";position:absolute;left:28.5px;top:58px;bottom:0;width:1px;background:rgba(43,46,44,.35)}
+  .step:last-child::before{display:none}
+  .step .dot{grid-row:1/3;width:58px;height:58px}
+  .step h4{margin:12px 0 4px;font-size:18px}
+  .cancel{grid-template-columns:1fr 1fr;margin-top:70px}
+  .cancel>div:first-child{grid-column:1/-1;padding-bottom:6px}
+  .cancel .v{font-size:36px}
+  .qa{grid-template-columns:1fr;margin-top:90px}
+  .qa__list summary{font-size:15.5px;grid-template-columns:36px 1fr 20px;padding:20px 0}
+  .qa__list .a{padding:0 6px 24px 36px;font-size:13.5px}
+  .access{padding:110px 20px 0}
+  .acc{grid-template-columns:1fr;gap:50px}
+  .info dl{grid-template-columns:92px 1fr}
+  .reserve h2{font-size:32px}
+  .reserve .btn-line{padding:20px 34px}
+  .pitch{flex-direction:column;text-align:center;padding-bottom:110px}
+  .word{font-size:17.4vw}
+}
+@media (prefers-reduced-motion:reduce){.loader{display:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__drop"></div>
+  <div class="loader__t"><span class="jp" style="font-size:15px;letter-spacing:.5em">水輪</span><br><span class="lab mute">private skin atelier</span></div>
+</div>
+
+<header class="nav">
+  <a href="#hero" class="logo"><b>水輪</b><i>MIZUWA</i></a>
+  <nav class="nav__links"><a href="#concerns">お悩みから</a><a href="#flow">施術の流れ</a><a href="#menu">料金</a><a href="#first">はじめての方へ</a><a href="#access">アクセス</a></nav>
+  <a href="#access" class="btn-line"><i></i>LINEで予約</a>
+</header>
+<div class="fab"><a href="#menu" class="btn-line ghost">料金を見る</a><a href="#access" class="btn-line"><i></i>LINEで予約・相談</a></div>
+
+<main>
+<!-- 01 HERO -->
+<section class="hero" id="hero" data-name="hero">
+  <div class="hero__frame" id="heroFrame">
+    <img id="heroImg" crossorigin="anonymous" src="https://images.unsplash.com/photo-1788204997214-f648d8f40835?w=2400&q=80&auto=format&fit=crop" alt="石の壁に落ちる葉の影">
+    <canvas id="gl"></canvas>
+    <div class="hero__veil"></div>
+  </div>
+  <div class="hero__kanji" aria-hidden="true"><span class="ch"><span>水</span></span><span class="ch"><span>輪</span></span></div>
+  <div class="hero__copy">
+    <span class="lab"><span class="mask"><span>Private skin atelier — Facial &amp; Eyelash</span></span></span>
+    <h1><span class="mask"><span>ひとりのための、</span></span><span class="mask"><span>静かな肌時間。</span></span></h1>
+    <span class="en"><span class="mask"><span>Quiet care, one guest at a time.</span></span></span>
+  </div>
+  <div class="hero__meta lab"><span class="hm">完全予約制・女性専用</span><span class="hm">Open 10:00 — 19:00</span><span class="hm">Scroll ↓</span></div>
+  <div class="hero__line"><span class="lab mute">The room has one bed.</span><br><span class="jp">一室、一台、ひとりずつ。</span></div>
+</section>
+
+<!-- 02 ABOUT -->
+<section class="about" id="about" data-name="about">
+  <div class="head"><span class="no">i.</span><span class="rule"></span><span class="lab">水輪について — About</span></div>
+  <h2 class="about__big"><span class="mask"><span>お客さまは、</span></span><span class="mask"><span>一日に<em>四名</em>まで。</span></span></h2>
+  <p class="about__sub reveal-p">住宅街のマンションの一室にある、小さなサロンです。施術はすべて店主ひとり。前の方と顔を合わせないよう、ご予約の間には三十分のゆとりをとっています。</p>
+  <div class="stats">
+    <div class="stat"><div class="v"><b data-count="1">0</b><small>室</small></div><p>完全個室。ほかのお客さまの声は届きません。</p></div>
+    <div class="stat"><div class="v"><b data-count="1">0</b><small>名</small></div><p>カウンセリングから施術まで、店主が担当します。</p></div>
+    <div class="stat"><div class="v"><b data-count="4">0</b><small>名まで</small></div><p>一日にお迎えするお客さまの数です。</p></div>
+    <div class="stat"><div class="v"><b data-count="30">0</b><small>分</small></div><p>ご予約とご予約のあいだに、あけている時間です。</p></div>
+  </div>
+  <div class="owner">
+    <figure class="owner__pic"><img src="https://images.unsplash.com/photo-1790469927829-67f16a8a4b2c?w=1400&q=80&auto=format&fit=crop" alt="麻のクッションに置かれた両手"></figure>
+    <div class="owner__txt">
+      <span class="lab">From the owner</span>
+      <h3><span class="mask"><span>肌のことは、急がずに。</span></span><span class="mask"><span>今日の調子をうかがうところから。</span></span></h3>
+      <p class="reveal-p">エステサロンで十二年働いたあと、この小さな部屋をつくりました。大きなお店では、どうしても次の方の時間が気になってしまう。ここでは、お話をうかがう時間も施術のうちだと考えています。おすすめの化粧品をお売りすることはありません。また来たいと思っていただけたら、それで十分です。</p>
+      <div class="owner__sign"><span class="jp">店主　澄川 みお</span><span class="en">Mio Sumikawa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CONCERNS -->
+<section class="concerns" id="concerns" data-name="concerns">
+  <div class="cream" id="cream">
+    <div class="cream__img"><img src="https://images.unsplash.com/photo-1659007747376-3811b34e458f?w=2400&q=80&auto=format&fit=crop" alt="なめらかなクリームの質感"></div>
+    <div class="cream__txt">
+      <span class="lab"><span class="no en" style="font-size:18px;text-transform:none;letter-spacing:0;color:var(--blue-d)">ii.</span>&nbsp;&nbsp;お悩みから選ぶ — By concern</span>
+      <div class="t"><span class="mask"><span>肌のこと、</span></span><span class="mask"><span>まずは聞かせてください。</span></span></div>
+      <span class="en"><span class="mask"><span>Tell us how your skin feels today.</span></span></span>
+    </div>
+  </div>
+  <div class="cc">
+    <div class="cc__stick" id="ccStick">
+      <figure><img src="https://images.unsplash.com/photo-1785581778868-79100f7fe56c?w=1600&q=80&auto=format&fit=crop" alt="大理石の上のクリームと美容液、ユーカリ"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1511198922712-e31c72f8fcd4?w=1600&q=80&auto=format&fit=crop" alt="静かな水面に広がる輪"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1620051844584-15ac31d5fccd?w=1600&q=80&auto=format&fit=crop" alt="背中に置かれた手"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1770999086860-143f54adf01b?w=1600&q=80&auto=format&fit=crop" alt="まつげのトレーとツイーザー"></figure>
+      <div class="tag"><b class="num" id="ccNum">01</b><span class="lab">/ 04</span></div>
+    </div>
+    <div class="cc__list">
+      <article class="row">
+        <div class="top"><span class="num">01</span><span class="lab mute">Facial</span></div>
+        <h3>乾燥が気になる、<br>という方へ。</h3>
+        <p>洗顔のあとのつっぱり、季節の変わり目のかさつき。保湿を中心にした手順で、肌にうるおいを与えます。使う化粧品は、カウンセリングでお見せしてから。</p>
+        <div class="rec"><span class="lab mute">おすすめ</span><span class="jp">うるおいケア フェイシャル</span><span class="lab">90 min</span><span class="p num">13,200<small>円</small></span></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1785581778868-79100f7fe56c?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+      </article>
+      <article class="row">
+        <div class="top"><span class="num">02</span><span class="lab mute">Facial</span></div>
+        <h3>肌がゆらぎやすくて、<br>少し不安な方へ。</h3>
+        <p>手の圧はやさしく、工程は少なめに。気になる方には、事前のパッチテスト（無料）もご用意しています。治療が必要な症状は、医療機関へのご相談をおすすめしています。</p>
+        <div class="rec"><span class="lab mute">おすすめ</span><span class="jp">ベーシック フェイシャル</span><span class="lab">60 min</span><span class="p num">9,900<small>円</small></span></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1511198922712-e31c72f8fcd4?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+      </article>
+      <article class="row">
+        <div class="top"><span class="num">03</span><span class="lab mute">Facial + Body</span></div>
+        <h3>デスクワークの日が続いて、<br>背中までゆっくりしたい方へ。</h3>
+        <p>フェイシャルに、デコルテと背中のトリートメントを合わせたコースです。温めたタオルと、ゆっくりした手の動きで、深く休む時間に。</p>
+        <div class="rec"><span class="lab mute">おすすめ</span><span class="jp">デコルテ・背中つき</span><span class="lab">120 min</span><span class="p num">17,600<small>円</small></span></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1620051844584-15ac31d5fccd?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+      </article>
+      <article class="row">
+        <div class="top"><span class="num">04</span><span class="lab mute">Eyelash</span></div>
+        <h3>目元の印象を、<br>自然にととのえたい方へ。</h3>
+        <p>まつげパーマと、軽いフラットラッシュ。長さやカールは、ふだんのメイクやお仕事に合わせてご相談ください。フェイシャルと同じ日にも受けられます。</p>
+        <div class="rec"><span class="lab mute">おすすめ</span><span class="jp">まつげパーマ（ケアつき）</span><span class="lab">60 min</span><span class="p num">6,600<small>円</small></span></div>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1770999086860-143f54adf01b?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 FLOW -->
+<section class="flow" id="flow" data-name="flow">
+  <div class="flow__in">
+    <div class="flow__left">
+      <div>
+        <div class="head" style="margin-bottom:4vh"><span class="no">iii.</span><span class="rule"></span><span class="lab">当日の流れ — The treatment</span></div>
+        <div class="flow__count"><span class="big roll"><div id="fNum"></div></span><span class="of">/ 05</span></div>
+      </div>
+      <div>
+        <div class="flow__name roll"><div id="fName"></div></div>
+        <div class="flow__time lab mute" style="margin:14px 0 22px"><span class="roll" style="height:1.4em"><div id="fTime"></div></span></div>
+        <div class="flow__desc" id="fDesc"></div>
+        <div class="ticks" id="fTicks"></div>
+      </div>
+    </div>
+    <div class="flow__right" id="fFrame"><span class="cap lab" id="fCap">Step 01</span></div>
+  </div>
+</section>
+
+<!-- 05 MENU -->
+<section class="menu" id="menu" data-name="menu">
+  <div class="head"><span class="no">iv.</span><span class="rule"></span><span class="lab">コースと料金 — Menu</span></div>
+  <h2 class="h2"><span class="mask"><span>料金は、すべて税込で。</span></span><span class="en"><span class="mask"><span>No hidden extras. Nothing to buy.</span></span></span></h2>
+  <div class="marq" aria-hidden="true"><div id="marq"><span>Facial</span><em>◦</em><span>Eyelash</span><em>◦</em><span>Quiet hours</span><em>◦</em><span>Facial</span><em>◦</em><span>Eyelash</span><em>◦</em><span>Quiet hours</span><em>◦</em></div></div>
+  <div class="menu__grid">
+    <div class="mcol">
+      <h3><span class="jp">フェイシャル</span><span class="en">Facial</span></h3>
+      <div class="item"><span class="n">はじめての方 フェイシャル<span class="first">初回のみ</span></span><span class="p">9,900<small>円</small></span><span class="d mute">90分・カウンセリング込み。通常は「うるおいケア」13,200円の内容です。</span></div>
+      <div class="item"><span class="n">ベーシック フェイシャル</span><span class="p">9,900<small>円</small></span><span class="d mute">60分・クレンジング、ハンドトリートメント、パック。</span></div>
+      <div class="item"><span class="n">うるおいケア フェイシャル</span><span class="p">13,200<small>円</small></span><span class="d mute">90分・保湿を中心にした手順。首まわりまで。</span></div>
+      <div class="item"><span class="n">デコルテ・背中つき</span><span class="p">17,600<small>円</small></span><span class="d mute">120分・フェイシャル＋デコルテ・背中。</span></div>
+    </div>
+    <div class="mcol">
+      <h3><span class="jp">まつげ</span><span class="en">Eyelash</span></h3>
+      <div class="item"><span class="n">まつげパーマ</span><span class="p">6,600<small>円</small></span><span class="d mute">60分・トリートメントつき。根元から自然な上向きに。</span></div>
+      <div class="item"><span class="n">フラットラッシュ 80本</span><span class="p">6,600<small>円</small></span><span class="d mute">90分・軽いつけ心地のエクステ。</span></div>
+      <div class="item"><span class="n">フラットラッシュ 120本</span><span class="p">8,800<small>円</small></span><span class="d mute">100分・本数はご相談しながら。</span></div>
+      <div class="item"><span class="n">他店のオフ</span><span class="p">2,200<small>円</small></span><span class="d mute">水輪でつけたエクステのオフは無料（付け替え時）。</span></div>
+    </div>
+    <div class="mcol dark">
+      <h3><span class="jp">追加・その他</span><span class="en">Options</span></h3>
+      <div class="item"><span class="n">首・肩のケア</span><span class="p">+2,200<small>円</small></span><span class="d mute">20分・どのコースにも追加できます。</span></div>
+      <div class="item"><span class="n">目元のあたためケア</span><span class="p">+1,100<small>円</small></span><span class="d mute">10分・ホットタオルとアイピロー。</span></div>
+      <div class="item"><span class="n">パッチテスト</span><span class="p">0<small>円</small></span><span class="d mute">ご希望の方に、ご来店の数日前に。</span></div>
+      <div class="item"><span class="n">指名料・カウンセリング料</span><span class="p">0<small>円</small></span><span class="d mute">施術はすべて店主が担当します。</span></div>
+    </div>
+  </div>
+  <div class="menu__note mute"><span>表示はすべて税込です</span><span>お支払い：現金・カード・QR決済</span><span>化粧品などの販売・勧誘はしていません</span></div>
+</section>
+
+<!-- 06 FIRST + QA -->
+<section class="first" id="first" data-name="first">
+  <div class="head"><span class="no">v.</span><span class="rule"></span><span class="lab">はじめての方へ — First visit</span></div>
+  <h2 class="h2" style="margin-bottom:clamp(60px,7vw,100px)"><span class="mask"><span>ご予約から、お帰りまで。</span></span><span class="en"><span class="mask"><span>Five small steps, nothing more.</span></span></span></h2>
+  <div class="steps">
+    <svg viewBox="0 0 1000 2" preserveAspectRatio="none"><path id="stepLine" d="M10 1 H990" stroke="#2B2E2C" stroke-width="1" fill="none" opacity=".5"/></svg>
+    <div class="step"><div class="dot">1</div><div><h4>LINEでご予約</h4><p>ご希望の日時とメニューを送ってください。相談だけでも大丈夫です。</p></div></div>
+    <div class="step"><div class="dot">2</div><div><h4>前日にご案内</h4><p>住所と道順を、前日にLINEでお送りします。</p></div></div>
+    <div class="step"><div class="dot">3</div><div><h4>ご来店・シート記入</h4><p>開始の5分前にお越しください。メイクをしたままで大丈夫です。</p></div></div>
+    <div class="step"><div class="dot">4</div><div><h4>施術</h4><p>カウンセリングのあと、お着替えをして施術へ。</p></div></div>
+    <div class="step"><div class="dot">5</div><div><h4>お茶とお会計</h4><p>次回のご予約は、お帰りのあとにLINEからでも。</p></div></div>
+  </div>
+  <div class="cancel">
+    <div><span class="lab">Cancellation</span><p class="k" style="margin-top:8px">キャンセルについて</p></div>
+    <div><span class="mute" style="font-size:12.5px">前日まで</span><p class="v">0<small>円</small></p></div>
+    <div><span class="mute" style="font-size:12.5px">当日のご連絡</span><p class="v">50<small>%</small></p></div>
+    <div><span class="mute" style="font-size:12.5px">ご連絡なし</span><p class="v">100<small>%</small></p></div>
+  </div>
+  <div class="qa">
+    <div><span class="lab">Q &amp; A</span><h3 class="h2" style="font-size:clamp(28px,3.2vw,46px);margin-top:16px"><span class="mask"><span>よくある</span></span><span class="mask"><span>ご質問</span></span></h3></div>
+    <div class="qa__list">
+      <details open><summary><span class="q">Q.</span><span>化粧品のおすすめや、勧誘はありますか？</span><span class="pm">+</span></summary><p class="a">ありません。ご自宅でのお手入れは、ご質問をいただいたときにだけお話しします。物販もしていません。</p></details>
+      <details open><summary><span class="q">Q.</span><span>メイクをしたまま行っても大丈夫ですか？</span><span class="pm">+</span></summary><p class="a">大丈夫です。クレンジング、タオル、ヘアバンドはこちらでご用意しています。お帰りの前に使えるパウダールームもあります。</p></details>
+      <details><summary><span class="q">Q.</span><span>フェイシャルとまつげを同じ日に受けられますか？</span><span class="pm">+</span></summary><p class="a">受けられます。合わせて150分ほどです。まつげを先に行います。</p></details>
+      <details><summary><span class="q">Q.</span><span>肌が敏感で、少し心配です。</span><span class="pm">+</span></summary><p class="a">事前のパッチテスト（無料）と、使う化粧品の成分表をご用意しています。治療中の症状がある方は、先に医師にご相談ください。</p></details>
+      <details><summary><span class="q">Q.</span><span>駐車場はありますか？</span><span class="pm">+</span></summary><p class="a">専用の駐車場はありません。徒歩2分のところにコインパーキングがあります。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ACCESS + RESERVE -->
+<section class="access" id="access" data-name="access">
+  <div class="head"><span class="no">vi.</span><span class="rule"></span><span class="lab">アクセス・営業日 — Visit</span></div>
+  <div class="acc">
+    <div class="info">
+      <h2 class="h2" style="margin-bottom:50px;font-size:clamp(26px,3vw,46px)"><span class="mask"><span>駅から歩いて六分、</span></span><span class="mask"><span>静かな住宅街に。</span></span></h2>
+      <dl>
+        <dt>場所</dt><dd>最寄り駅から徒歩6分、マンションの3階。<br><span class="mute" style="font-size:12.5px">くわしい住所は、ご予約の確定後にお送りします。</span></dd>
+        <dt>営業時間</dt><dd><span class="en">10:00 — 19:00</span><br><span class="mute" style="font-size:12.5px">最終受付 17:30</span></dd>
+        <dt>定休日</dt><dd>水曜日・第2・第4日曜日</dd>
+        <dt>ご予約</dt><dd>完全予約制・女性専用（LINEで受付）</dd>
+        <dt>駐車場</dt><dd>なし（近くにコインパーキング）</dd>
+      </dl>
+    </div>
+    <div class="cal">
+      <div class="cal__h"><span class="en">December</span><span class="lab mute">2026 · 12月の営業日</span></div>
+      <div class="cal__g" id="cal"></div>
+      <div class="cal__k mute"><span><i></i>お休み</span><span>営業日は 10:00–19:00</span></div>
+    </div>
+  </div>
+  <div class="reserve">
+    <span class="lab">Reservation</span>
+    <h2><span class="mask"><span>ご予約・ご相談は、</span></span><span class="mask"><span>LINEで。</span></span></h2>
+    <p class="mute">施術中は電話に出られないため、LINEでのご連絡をお願いしています。</p>
+    <a href="#access" class="btn-line"><i></i>LINEで予約・相談する</a>
+    <p class="sub mute">返信は営業時間内に、順番にお送りします。</p>
+  </div>
+  <div class="word" aria-label="MIZUWA"><span>M</span><span>I</span><span>Z</span><span>U</span><span>W</span><span>A</span></div>
+  <div class="pitch">
+    <span class="jp">あなたのお店の写真と言葉で、作ります。— yuki web</span>
+    <span class="mute">水輪 MIZUWA は、架空のお店のコンセプト作品です ・ Concept work by yuki web ・ Photos: Unsplash</span>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+(() => {
+const REEL = new URLSearchParams(location.search).has('reel');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches && !REEL;
+const MOBILE = () => innerWidth <= 760;
+if (REEL) document.documentElement.classList.add('is-reel');
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+
+/* ---------- data: flow ---------- */
+const U = (id, w = 1600) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+const steps = [
+  ['カウンセリング', '15 min — Counseling', '今日の肌の調子と、気になっていることをうかがいます。使う化粧品も、ここで一緒に確認します。', '1617596225496-1d9da33a144b', '白いソファとカーテンの部屋'],
+  ['クレンジング・洗顔', '15 min — Cleansing', 'メイクを落とし、ぬるめのお湯でやさしく洗顔。肌をこすらないことを、いちばん大切にしています。', '1585945037805-5fd82c2e60b1', 'ベージュの上のクリーム'],
+  ['ハンドトリートメント', '30 min — Hands', '機械は使わず、手だけで。首すじから肩、腕まで、ゆっくりした速さで手を当てていきます。', '1757689314932-bec6e9c39e51', '腕に手を当てるトリートメント'],
+  ['パック・お休み', '20 min — Rest', 'パックのあいだは、あたたかいタオルとアイピローで。眠ってしまっても大丈夫です。', '1760722974657-f64bce2f9cc5', '重ねた白いタオル'],
+  ['お茶と、余韻', '10 min — Tea', 'お着替えのあと、白湯かハーブティーを。次のご予約は、お帰りのあとでもかまいません。', '1702632539052-9a1b77f78072', 'タオルと石けんと小皿'],
+];
+const fNum = document.getElementById('fNum'), fName = document.getElementById('fName'), fTime = document.getElementById('fTime'), fDesc = document.getElementById('fDesc'), fTicks = document.getElementById('fTicks'), fFrame = document.getElementById('fFrame');
+steps.forEach((s, i) => {
+  fNum.insertAdjacentHTML('beforeend', `<span>${String(i + 1).padStart(2, '0')}</span>`);
+  fName.insertAdjacentHTML('beforeend', `<span>${s[0]}</span>`);
+  fTime.insertAdjacentHTML('beforeend', `<span>${s[1]}</span>`);
+  fDesc.insertAdjacentHTML('beforeend', `<p>${s[2]}</p>`);
+  fTicks.insertAdjacentHTML('beforeend', '<i><b></b></i>');
+  const f = document.createElement('figure'); f.innerHTML = `<img src="${U(s[3])}" alt="${s[4]}">`;
+  fFrame.insertBefore(f, document.getElementById('fCap'));
+});
+
+/* calendar Dec 2026 (1st = Tue) */
+const cal = document.getElementById('cal');
+'日月火水木金土'.split('').forEach(w => cal.insertAdjacentHTML('beforeend', `<span class="w">${w}</span>`));
+for (let i = 0; i < 2; i++) cal.insertAdjacentHTML('beforeend', '<span></span>');
+for (let d = 1; d <= 31; d++) {
+  const dow = (d + 1) % 7; // 0=Sun
+  const off = dow === 3 || d === 13 || d === 27 || d >= 29;
+  cal.insertAdjacentHTML('beforeend', `<span class="d${off ? ' off' : ''}${d === 6 ? ' today' : ''}">${d}</span>`);
+}
+
+/* ---------- Lenis ---------- */
+let lenis = null;
+if (!REDUCED) {
+  lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  window.lenis = lenis;
+}
+gsap.ticker.lagSmoothing(0);
+if (lenis) lenis.stop();
+
+/* ---------- ready ---------- */
+const sections = [...document.querySelectorAll('main > section')];
+const computeSections = () => {
+  window.__reel.sections = sections.map(s => {
+    const host = s.parentElement && s.parentElement.classList.contains('pin-spacer') ? s.parentElement : s;
+    return { name: s.dataset.name, y: Math.round(host.getBoundingClientRect().top + scrollY) };
+  });
+};
+const waitImg = i => (i.complete && i.naturalWidth) ? i.decode().catch(() => {}) : new Promise(r => { i.addEventListener('load', () => i.decode().then(r, r), { once: true }); i.addEventListener('error', r, { once: true }); });
+const ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(waitImg));
+  initGL();
+  build();
+  ScrollTrigger.refresh();
+  if (lenis) lenis.resize();
+  computeSections();
+})();
+window.__reel = { lenis, ready, sections: [] };
+ScrollTrigger.addEventListener('refresh', () => { if (lenis) lenis.resize(); if (window.__reel.sections.length) computeSections(); });
+
+/* ---------- WebGL: water rings over light ---------- */
+const water = { reveal: 0, cx: .5, cy: .52, drops: [], on: false, active: true, zoom: 1.08 };
+function addDrop(x, y, t) { water.drops.push([x, y, t]); if (water.drops.length > 5) water.drops.shift(); }
+function initGL() {
+  const frame = document.getElementById('heroFrame');
+  const cv = document.getElementById('gl'), img = document.getElementById('heroImg');
+  let gl = null;
+  try { gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false }); } catch (e) {}
+  if (!gl || !img.naturalWidth) { frame.classList.add('nogl'); cv.remove(); return; }
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;
+  uniform sampler2D T; uniform vec2 R; uniform float IA; uniform float TM; uniform float RV; uniform vec2 RC; uniform float Z; uniform vec3 BG;
+  uniform vec3 D[5];
+  void main(){
+    vec2 p=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 q=vec2(p.x*a,p.y);
+    vec2 disp=vec2(0.); float hl=0.;
+    for(int i=0;i<5;i++){
+      vec3 d=D[i]; float age=TM-d.z; if(age<0.||d.z<0.) continue;
+      vec2 c=vec2(d.x*a,1.-d.y); vec2 v=q-c; float dist=length(v);
+      float r=age*.30; float x=dist-r;
+      float env=exp(-x*x*55.)*exp(-age*.42)*smoothstep(0.,.12,age);
+      float w=sin(x*58.-age*1.5)*env;
+      disp+=v/(dist+1e-4)*w*.010; hl+=w*.11;
+    }
+    /* calm ambient shimmer */
+    disp+=vec2(sin(q.y*9.+TM*.6),cos(q.x*7.-TM*.5))*.0018;
+    vec2 s=a>IA?vec2(1.,IA/a):vec2(a/IA,1.);
+    vec2 uv=(p-.5)*s/Z+.5+disp; uv.y=1.-uv.y;
+    vec3 col=texture2D(T,uv).rgb;
+    float l=dot(col,vec3(.299,.587,.114));
+    col=mix(col,vec3(l)*vec3(.97,.985,1.02),.18);
+    col=(col-.5)*1.1+.5;
+    col+=hl*vec3(1.,1.,1.);
+    /* reveal: water opens from the drop */
+    vec2 rc=vec2(RC.x*a,1.-RC.y); float rd=length(q-rc);
+    float edge=RV+sin(atan(q.y-rc.y,q.x-rc.x)*6.+TM*1.2)*.006*RV;
+    float m=smoothstep(edge,edge-.04,rd);
+    float ring=exp(-pow((rd-edge)*60.,2.))*.35*step(.001,RV)*(1.-smoothstep(1.4,1.9,RV));
+    vec3 o=mix(BG,col,m)+ring*vec3(.42,.52,.57)*(1.-m*.6);
+    gl_FragColor=vec4(o,1.);
+  }`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { frame.classList.add('nogl'); cv.remove(); return; }
+  gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  try {
+    // MIRRORED_REPEAT needs POT in WebGL1 → draw into a POT canvas
+    const c2 = document.createElement('canvas'); c2.width = 2048; c2.height = 1024;
+    c2.getContext('2d').drawImage(img, 0, 0, 2048, 1024);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c2);
+  } catch (e) { frame.classList.add('nogl'); cv.remove(); return; }
+  const u = n => gl.getUniformLocation(pr, n);
+  const uR = u('R'), uIA = u('IA'), uTM = u('TM'), uRV = u('RV'), uRC = u('RC'), uZ = u('Z'), uBG = u('BG'), uD = u('D');
+  const IA = img.naturalWidth / img.naturalHeight;
+  const size = () => { const s = Math.min(devicePixelRatio || 1, 2) * (MOBILE() ? .6 : .75); cv.width = Math.max(2, Math.round(cv.clientWidth * s)); cv.height = Math.max(2, Math.round(cv.clientHeight * s)); gl.viewport(0, 0, cv.width, cv.height); };
+  size(); addEventListener('resize', size);
+  gl.uniform3f(uBG, 230 / 255, 227 / 255, 222 / 255);
+  const t0 = performance.now();
+  water.now = () => (performance.now() - t0) / 1000;
+  water.on = true;
+  const arr = new Float32Array(15);
+  let nextDrop = 0, di = 0;
+  const spots = [[.30, .62], [.72, .38], [.58, .74], [.22, .30], [.80, .66], [.45, .40]];
+  gsap.ticker.add(() => {
+    if (!water.active) return;
+    const tm = water.now();
+    if (water.auto && tm > nextDrop) { const s = spots[di++ % spots.length]; addDrop(s[0], s[1], tm); nextDrop = tm + 2.6; }
+    arr.fill(-1);
+    water.drops.forEach((d, i) => { arr[i * 3] = d[0]; arr[i * 3 + 1] = d[1]; arr[i * 3 + 2] = d[2]; });
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uIA, IA); gl.uniform1f(uTM, tm);
+    gl.uniform1f(uRV, water.reveal); gl.uniform2f(uRC, water.cx, water.cy); gl.uniform1f(uZ, water.zoom); gl.uniform3fv(uD, arr);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  });
+}
+
+/* ---------- intro ---------- */
+function intro() {
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { lenis && lenis.start(); } });
+  const drop = document.querySelector('.loader__drop');
+  let s = 0;
+  if (!REEL) {
+    tl.fromTo(drop, { y: -20, opacity: 0 }, { y: innerHeight * .52 - 7, opacity: 1, duration: 1.0, ease: 'power2.in' }, .5)
+      .from('.loader__t', { opacity: 0, y: 10, duration: 1 }, .2)
+      .to('.loader__t', { opacity: 0, duration: .5 }, 1.2)
+      .to(drop, { scaleX: 2.4, scaleY: .2, opacity: 0, duration: .35, ease: 'power2.out' }, 1.5)
+      .set('.loader', { display: 'none' }, 1.75);
+    s = 1.5;
+  }
+  const W = water;
+  tl.add(() => { if (W.on) addDrop(W.cx, W.cy, W.now() - (REEL ? .5 : 0)); }, s)
+    .fromTo(W, { reveal: REEL ? (MOBILE() ? .04 : .12) : 0 }, { reveal: 2.0, duration: REEL ? 2.6 : 3.2, ease: 'power2.inOut' }, s)
+    .fromTo(W, { zoom: 1.25 }, { zoom: 1.06, duration: 3.6, ease: 'power3.out' }, s)
+    .add(() => { W.auto = true; }, s + 1.6)
+    .from('.hero__kanji .ch span', { yPercent: 105, duration: 1.6, stagger: .16, ease: 'power4.out' }, s + .9)
+    .from('.hero__copy .mask > span', { yPercent: 110, duration: 1.3, stagger: .1, ease: 'power4.out' }, s + 1.3)
+    .from('.hm', { opacity: 0, y: 10, duration: 1, stagger: .08 }, s + 1.7)
+    .to('.nav', { opacity: 1, duration: 1.2, ease: 'power2.out' }, s + 1.4)
+    .to('.fab', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, s + 1.9);
+  if (!W.on) tl.fromTo('.hero__frame', { clipPath: 'circle(0% at 50% 52%)' }, { clipPath: 'circle(150% at 50% 52%)', duration: 2.6, ease: 'power2.inOut' }, s);
+  return tl;
+}
+
+/* ---------- nav colour ---------- */
+let navIsDark = null;
+function navDark(d) {
+  if (d === navIsDark) return; navIsDark = d;
+  const n = document.querySelector('.nav'); n.style.color = d ? 'var(--ink)' : 'var(--paper)'; n.classList.toggle('solid', d);
+  n.querySelectorAll('.btn-line').forEach(b => { b.style.background = d ? 'var(--ink)' : 'var(--paper)'; b.style.color = d ? 'var(--paper)' : 'var(--ink)'; });
+}
+navDark(false);
+/* ---------- scroll scenes ---------- */
+function build() {
+  gsap.set('.hero__line', { xPercent: -50, yPercent: -50 });
+  /* HERO: full -> framed */
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', scrub: .6, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: st => { water.active = st.progress < .999; navDark(st.progress > .35); } } })
+    .fromTo('.hero__frame', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: () => MOBILE() ? 'inset(16% 7% 26% 7% round 200px 200px 18px 18px)' : 'inset(11% 33% 19% 33% round 400px 400px 24px 24px)', ease: 'power2.inOut' }, 0)
+    .to('.hero__kanji', { opacity: 0, x: 60, ease: 'none', duration: .5 }, 0)
+    .to('.hero__copy, .hero__meta', { opacity: 0, y: -40, ease: 'none', duration: .4 }, 0)
+    .fromTo('.hero__line', { opacity: 0, y: 30 }, { opacity: 1, y: () => MOBILE() ? innerHeight * .33 : innerHeight * .395, ease: 'power2.out', duration: .35 }, .6);
+
+  /* line masks (not hero, not cream) */
+  document.querySelectorAll('.about__big, .owner__txt h3, .menu .h2, .first .h2, .qa .h2, .access .h2, .reserve h2').forEach(el => {
+    gsap.from(el.querySelectorAll('.mask > span'), { yPercent: 112, duration: 1.3, ease: 'power4.out', stagger: .1, scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+  document.querySelectorAll('.reveal-p').forEach(el => gsap.from(el, { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  document.querySelectorAll('.head .rule').forEach(el => gsap.from(el, { scaleX: 0, duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+
+  /* counters */
+  document.querySelectorAll('[data-count]').forEach((el, i) => {
+    const o = { v: 0 }, to = +el.dataset.count;
+    gsap.to(o, { v: to, duration: to > 9 ? 1.8 : 1.2, ease: 'power2.out', delay: i * .12, onUpdate: () => el.textContent = Math.round(o.v), scrollTrigger: { trigger: '.stats', start: 'top 85%' } });
+  });
+  gsap.from('.stat', { y: 40, opacity: 0, duration: 1.2, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.stats', start: 'top 85%' } });
+
+  /* owner arch reveal + parallax */
+  gsap.to('.owner__pic', { clipPath: 'inset(0% 0 0 0)', duration: 1.8, ease: 'power4.inOut', scrollTrigger: { trigger: '.owner__pic', start: 'top 85%' } });
+  gsap.fromTo('.owner__pic img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.owner__pic', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* CREAM: pinned soft reveal */
+  const ctl = gsap.timeline({ scrollTrigger: { trigger: '#cream', start: 'top top', end: '+=120%', scrub: .7, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+  ctl.fromTo('.cream__img', { clipPath: 'ellipse(9% 7% at 50% 52%)' }, { clipPath: 'ellipse(80% 80% at 50% 50%)', ease: 'power2.inOut', duration: 1 }, 0)
+     .fromTo('.cream__img img', { scale: 1.35, rotate: -4 }, { scale: 1, rotate: 0, ease: 'power2.out', duration: 1 }, 0)
+     .from('.cream__txt .mask > span', { yPercent: 110, stagger: .08, ease: 'power3.out', duration: .45 }, .25)
+     .from('.cream__txt > .lab', { opacity: 0, duration: .3 }, .2)
+     .to({}, { duration: .25 });
+
+  /* concerns sticky image swap (PC) / thumbs (phone) */
+  const figs = [...document.querySelectorAll('#ccStick figure')], ccNum = document.getElementById('ccNum');
+  let cur = 0;
+  const show = (i) => {
+    if (i === cur) return;
+    const dir = i > cur;
+    figs.forEach((f, k) => gsap.set(f, { zIndex: k === i ? 2 : (k === cur ? 1 : 0) }));
+    gsap.fromTo(figs[i], { clipPath: dir ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: 1.1, ease: 'power3.inOut', overwrite: true });
+    gsap.fromTo(figs[i].querySelector('img'), { scale: 1.25 }, { scale: 1.05, duration: 1.4, ease: 'power3.out', overwrite: true });
+    cur = i; ccNum.textContent = String(i + 1).padStart(2, '0');
+  };
+  gsap.set(figs[0].querySelector('img'), { scale: 1.05 });
+  if (!MOBILE()) ScrollTrigger.create({ trigger: '#ccStick', start: 'top 12%', endTrigger: '.cc__list', end: 'bottom 88%', pin: true, pinSpacing: false, invalidateOnRefresh: true });
+  document.querySelectorAll('.row').forEach((r, i) => {
+    ScrollTrigger.create({ trigger: r, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) show(i); } });
+    gsap.from(r.querySelectorAll('.top, h3, p, .rec'), { y: 30, opacity: 0, duration: 1.1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: r, start: 'top 80%' } });
+    const th = r.querySelector('.thumb');
+    gsap.to(th, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'power4.inOut', scrollTrigger: { trigger: th, start: 'top 88%' } });
+    gsap.to(th.querySelector('img'), { scale: 1, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: th, start: 'top 88%' } });
+  });
+
+  /* FLOW: pinned 01-05 */
+  const ffigs = [...fFrame.querySelectorAll('figure')], n = ffigs.length, descs = [...fDesc.children], cap = document.getElementById('fCap');
+  const tints = ['#F2F0EC', '#EAE3D8', '#E3E6E5', '#DCE3E6', '#EDE7DD'];
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.flow', start: 'top top', end: () => '+=' + innerHeight * (n - 1) * .9, scrub: .7, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: st => { const i = Math.min(n - 1, Math.floor(st.progress * (n - 1) + .5)); cap.textContent = 'Step 0' + (i + 1); } } });
+  tl.to(fTicks.children[0].firstChild, { scaleX: 1, duration: .5, ease: 'none' }, 0);
+  for (let i = 1; i < n; i++) {
+    const at = i - 1 + .2;
+    tl.to(ffigs[i], { clipPath: 'inset(0% 0 0 0)', duration: .75, ease: 'power3.inOut' }, at)
+      .to(ffigs[i].querySelector('img'), { scale: 1, duration: .95, ease: 'power3.out' }, at)
+      .to(ffigs[i - 1].querySelector('img'), { scale: .92, yPercent: -6, duration: .75, ease: 'power3.inOut' }, at)
+      .to([fNum, fName, fTime], { yPercent: -100 * i / n, duration: .75, ease: 'power3.inOut' }, at)
+      .to(descs[i - 1], { opacity: 0, y: -14, duration: .35 }, at + .05)
+      .fromTo(descs[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45 }, at + .25)
+      .to('.flow', { backgroundColor: tints[i], duration: .75, ease: 'none' }, at)
+      .to(fTicks.children[i].firstChild, { scaleX: 1, duration: .5, ease: 'none' }, at + .2);
+  }
+  tl.to({}, { duration: .3 });
+
+  /* MENU marquee (scroll-linked, opposite drift) */
+  gsap.fromTo('#marq', { xPercent: 0 }, { xPercent: -42, ease: 'none', scrollTrigger: { trigger: '.marq', start: 'top bottom', end: 'bottom top', scrub: .5 } });
+  gsap.from('.mcol', { y: 60, opacity: 0, duration: 1.3, stagger: .14, ease: 'power3.out', scrollTrigger: { trigger: '.menu__grid', start: 'top 85%' } });
+  document.querySelectorAll('.mcol').forEach(c => gsap.from(c.querySelectorAll('.item'), { opacity: 0, y: 16, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 80%' } }));
+
+  /* FIRST: line draw + steps */
+  const sl = document.getElementById('stepLine');
+  gsap.fromTo(sl, { attr: { d: 'M10 1 H10' } }, { attr: { d: 'M10 1 H990' }, duration: 1.8, ease: 'power2.inOut', scrollTrigger: { trigger: '.steps', start: 'top 80%' } });
+  gsap.from('.step', { y: 30, opacity: 0, duration: 1, stagger: .14, ease: 'power3.out', scrollTrigger: { trigger: '.steps', start: 'top 82%' } });
+  gsap.from('.cancel > div', { y: 24, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.cancel', start: 'top 85%' } });
+  gsap.from('.qa__list details', { y: 24, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.qa__list', start: 'top 85%' } });
+
+  /* ACCESS */
+  gsap.from('.cal__g .d', { opacity: 0, scale: .6, duration: .6, stagger: .015, ease: 'back.out(2)', scrollTrigger: { trigger: '.cal', start: 'top 80%' } });
+  gsap.from('.reserve .btn-line', { opacity: 0, y: 20, duration: 1, scrollTrigger: { trigger: '.reserve .btn-line', start: 'top 92%' } });
+  gsap.from('.word span', { yPercent: 100, duration: 1.3, ease: 'power4.out', stagger: .05, scrollTrigger: { trigger: '.word', start: 'top 95%' } });
+
+  /* anchors */
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault();
+    const host = t.parentElement.classList.contains('pin-spacer') ? t.parentElement : t;
+    lenis ? lenis.scrollTo(host, { duration: 1.6 }) : host.scrollIntoView();
+  }));
+}
+
+ready.then(() => {
+  if (REDUCED) { gsap.set('.loader', { display: 'none' }); gsap.set('.nav,.fab', { opacity: 1, y: 0 }); water.reveal = 2; water.zoom = 1.06; return; }
+  intro();
+});
+})();
+</script>
+</body>
+</html>

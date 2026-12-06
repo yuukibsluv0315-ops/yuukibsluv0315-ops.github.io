@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汀 TEI — seven rooms at the water's edge</title>
+<meta name="description" content="汀 TEI — 海と陸のあいだ、七つの部屋だけの小さな宿（架空のブランド / コンセプト作品）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Shippori+Mincho+B1:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+<style>
+:root{
+  --sand:#E9E3D8; --washi:#F6F3EC; --sumi:#1C1B19; --seiji:#8FA39B; --sabi:#A4573A;
+  --bg:#F6F3EC; --ink:#1C1B19;
+  --mincho:'Shippori Mincho B1', serif;
+  --serif:'Cormorant Garamond', 'Shippori Mincho B1', serif;
+  --gothic:'Zen Kaku Gothic New', sans-serif;
+  --pad:clamp(20px,3.4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink)}
+body{font-family:var(--gothic);font-size:13px;line-height:1.9;letter-spacing:.04em;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.it{font-family:var(--serif);font-style:italic;font-weight:300}
+.caps{font-family:var(--serif);font-weight:400;letter-spacing:.32em;text-transform:uppercase;font-size:11px}
+.small{font-size:11px;letter-spacing:.14em}
+
+/* grain (fixed, does not move) */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;background-size:200px 200px}
+
+/* ---------- curtain (wave) ---------- */
+.curtain{position:fixed;inset:0;z-index:80;pointer-events:none}
+.curtain__foam,.curtain__sand{position:absolute;inset:0}
+.curtain__foam{background:var(--washi)}
+.curtain__sand{background:var(--sand)}
+.curtain__mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--sumi)}
+.curtain__mark b{display:block;font-family:var(--mincho);font-weight:400;font-size:44px;line-height:1}
+.curtain__mark span{display:block;margin-top:18px;font-family:var(--serif);font-size:11px;letter-spacing:.4em;font-variant-numeric:tabular-nums}
+.curtain__line{position:absolute;left:50%;top:calc(50% + 60px);width:120px;height:1px;margin-left:-60px;background:rgba(28,27,25,.18)}
+.curtain__line i{position:absolute;inset:0;background:var(--sumi);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:26px var(--pad);color:var(--washi);transition:color .6s ease}
+.nav:before{content:"";position:absolute;inset:0;background:rgba(246,243,236,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .6s ease;z-index:-1}
+.nav.is-dark{color:var(--sumi);padding-top:18px;padding-bottom:18px}
+.nav.is-dark:before{opacity:1}
+.nav{transition:color .6s ease,padding .6s ease}
+.nav__logo{display:flex;align-items:baseline;gap:12px}
+.nav__logo b{font-family:var(--mincho);font-weight:500;font-size:22px;line-height:1}
+.nav__logo span{font-family:var(--serif);font-size:12px;letter-spacing:.42em}
+.nav__menu{display:flex;gap:38px;align-items:center}
+.nav__menu a{font-family:var(--serif);font-size:12px;letter-spacing:.3em;text-transform:uppercase;position:relative}
+.nav__menu a.nav__cta{display:flex;align-items:center;gap:10px;padding:9px 18px;border:1px solid currentColor;border-radius:99px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--sabi);display:inline-block}
+.nav__burger{display:none;width:26px;height:10px;position:relative}
+.nav__burger:before,.nav__burger:after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor}
+.nav__burger:before{top:0}.nav__burger:after{bottom:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--washi)}
+.hero__media{position:absolute;inset:0;overflow:hidden;clip-path:inset(0% 0% 0% 0% round 0px);will-change:clip-path}
+.hero__media img{transform-origin:50% 60%;object-position:50% 58%}
+.hero__media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,28,.28) 0%,rgba(20,22,28,0) 26%,rgba(20,22,28,0) 62%,rgba(20,22,28,.42) 100%)}
+.hero__kanji{position:absolute;right:9vw;top:50%;transform:translateY(-52%);font-family:var(--mincho);font-weight:400;font-size:min(62vh,44vw);line-height:1;color:var(--washi);z-index:3}
+.hero__kanji span{display:block}
+.hero__vert{text-shadow:0 0 18px rgba(20,22,28,.35);position:absolute;right:calc(9vw + min(62vh,44vw) + 34px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mincho);font-size:15px;letter-spacing:.5em;color:var(--washi);z-index:3;line-height:2}
+.hero__vert span{display:inline-block}
+.hero__rule{position:absolute;right:calc(9vw + min(62vh,44vw) + 14px);top:calc(50% - 22vh);height:44vh;width:1px;background:rgba(246,243,236,.6);z-index:3;transform-origin:top}
+.hero__foot{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--washi);z-index:3}
+.hero__name .caps{font-size:12px;letter-spacing:.6em;display:block;margin-bottom:6px}
+.hero__name .it{font-size:20px;letter-spacing:.02em}
+.hero__meta{text-align:right;font-family:var(--serif);font-size:12px;letter-spacing:.24em;line-height:1.9}
+.hero__scroll{position:absolute;left:50%;bottom:34px;width:1px;height:56px;background:rgba(246,243,236,.3);overflow:hidden;z-index:3}
+.hero__scroll i{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--washi);animation:drip 2.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}55%{transform:translateY(0)}100%{transform:translateY(100%)}}
+
+/* ---------- section common ---------- */
+.sec{position:relative}
+.label{display:flex;gap:18px;align-items:center;font-family:var(--serif);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.label i{font-style:normal;font-family:var(--mincho);letter-spacing:.2em}
+.label:before{content:"";width:36px;height:1px;background:currentColor;opacity:.5}
+
+/* ---------- prologue ---------- */
+.prologue{padding:20vh var(--pad) 22vh;display:grid;grid-template-columns:1.7fr .75fr .7fr;gap:5vw;align-items:start;background:var(--washi)}
+.prologue__en{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.4vw,96px);line-height:1.02;letter-spacing:-.01em;margin-top:6vh}
+.prologue__en em{font-style:italic;color:var(--seiji)}
+.prologue__facts{display:flex;gap:46px;margin-top:9vh}
+.prologue__facts div b{display:block;font-family:var(--serif);font-weight:300;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.prologue__facts div span{display:block;margin-top:10px;font-size:11px;letter-spacing:.18em;color:rgba(28,27,25,.62)}
+.prologue__jp{margin-top:8vh;writing-mode:vertical-rl;font-family:var(--mincho);font-size:17px;line-height:2.5;letter-spacing:.32em;height:min(64vh,560px);justify-self:center}
+.prologue__jp .ch{display:inline-block}
+.prologue__jp .sign{margin-top:3em;font-size:12px;letter-spacing:.4em;color:rgba(28,27,25,.6)}
+.prologue__fig{position:relative;margin-top:18vh;aspect-ratio:3/4.2;overflow:hidden;clip-path:inset(100% 0 0 0)}
+.prologue__fig img{height:118%;transform:translateY(-8%)}
+.prologue__cap{margin-top:14px;font-size:11px;letter-spacing:.14em;color:rgba(28,27,25,.6)}
+.wave-svg{position:absolute;left:0;width:100%;height:120px;pointer-events:none}
+
+/* ---------- rooms (horizontal) ---------- */
+.rooms{height:100vh;height:100svh;overflow:hidden;background:var(--sand);position:relative}
+.rooms__head{position:absolute;left:var(--pad);top:13vh;z-index:2}
+.rooms__title{font-family:var(--mincho);font-weight:400;font-size:clamp(40px,4.2vw,72px);line-height:1.1;margin-top:18px;letter-spacing:.1em}
+.rooms__title .it{display:block;font-size:.5em;letter-spacing:.01em;margin-top:8px;color:rgba(28,27,25,.7)}
+.rooms__track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:flex-end;gap:4vw;padding:0 12vw 0 34vw;will-change:transform}
+.room{flex:0 0 auto;width:min(31vw,460px);margin-bottom:11vh;position:relative}
+.room:nth-child(even){margin-bottom:20vh}
+.room__fig{aspect-ratio:4/5;overflow:hidden;position:relative;background:#d9d2c5}
+.room__fig img{width:124%;max-width:none;transform:translateX(-10%)}
+.room__cap{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px;border-top:1px solid rgba(28,27,25,.22);padding-top:14px}
+.room__k{font-family:var(--mincho);font-size:36px;line-height:1;font-weight:500}
+.room__n{font-family:var(--serif);font-style:italic;font-size:19px;margin-left:12px}
+.room__spec{font-size:11px;letter-spacing:.14em;color:rgba(28,27,25,.62);text-align:right;line-height:1.7}
+.room__no{position:absolute;top:14px;left:16px;font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:var(--washi);z-index:2}
+.rooms__bar{position:absolute;left:var(--pad);right:var(--pad);bottom:5vh;display:flex;align-items:center;gap:22px;font-family:var(--serif);font-size:12px;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+.rooms__bar .track{flex:1;height:1px;background:rgba(28,27,25,.18);position:relative}
+.rooms__bar .track i{position:absolute;inset:0;background:var(--sumi);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- dinner ---------- */
+.dinner{padding:22vh var(--pad) 20vh;background:var(--washi);position:relative;overflow:hidden}
+.dinner__big{font-family:var(--mincho);font-weight:400;font-size:clamp(120px,24vw,420px);line-height:.9;letter-spacing:.04em;position:relative;z-index:1;white-space:nowrap}
+.dinner__big .w{display:inline-block;overflow:hidden;vertical-align:top}
+.dinner__big .w span{display:inline-block}
+.dinner__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2vw;margin-top:-4vw;position:relative;z-index:2}
+.dinner__main{grid-column:5/11;aspect-ratio:3/2;overflow:hidden;clip-path:inset(0 0 100% 0)}
+.dinner__main img{height:120%;transform:translateY(-8%)}
+.dinner__side{grid-column:1/4;grid-row:1;align-self:end;margin-bottom:-14vh}
+.dinner__side .fig{aspect-ratio:2/3;overflow:hidden;clip-path:inset(100% 0 0 0)}
+.dinner__side .fig img{height:118%}
+.dinner__side p{margin-top:14px;font-size:11px;letter-spacing:.14em;color:rgba(28,27,25,.6)}
+.dinner__text{grid-column:11/13;grid-row:1;align-self:start;padding-top:2vh}
+.dinner__text .it{font-size:24px;line-height:1.25;display:block;margin-bottom:18px}
+.menu{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16vh;border-top:1px solid rgba(28,27,25,.2)}
+.menu li{list-style:none;padding:22px 14px 0 0;border-right:1px solid rgba(28,27,25,.1);min-height:150px}
+.menu li:last-child{border-right:0}
+.menu .n{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--seiji)}
+.menu .k{display:block;font-family:var(--mincho);font-size:22px;margin-top:10px;letter-spacing:.14em}
+.menu .e{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:4px;color:rgba(28,27,25,.6)}
+
+/* ---------- bath ---------- */
+.bath{height:100vh;height:100svh;position:relative;overflow:hidden;background:var(--sumi);color:var(--washi)}
+.bath__media{position:absolute;inset:0;z-index:1;clip-path:inset(14% 47% 14% 47% round 300px);will-change:clip-path}
+.bath__media img{object-position:50% 96%;transform:scale(1.3)}
+.bath__media:after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(18,20,24,.62) 0%,rgba(18,20,24,.18) 40%,rgba(18,20,24,0) 60%),linear-gradient(0deg,rgba(18,20,24,.35),rgba(18,20,24,0) 35%)}
+.bath__kanji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mincho);font-size:min(78vh,56vw);line-height:1;color:var(--washi);z-index:0;pointer-events:none}
+.bath__copy{position:absolute;left:var(--pad);bottom:9vh;z-index:3;max-width:520px}
+.bath__copy .it{font-size:clamp(34px,3.6vw,60px);line-height:1.05;display:block}
+.bath__copy p{margin-top:22px;font-size:13px;line-height:2.1;max-width:360px;color:rgba(246,243,236,.85)}
+.bath__temp{position:absolute;right:var(--pad);bottom:9vh;z-index:3;text-align:right}
+.bath__temp b{font-family:var(--serif);font-weight:300;font-size:clamp(60px,7vw,120px);line-height:1;font-variant-numeric:tabular-nums}
+.bath__temp span{display:block;font-size:11px;letter-spacing:.2em;margin-top:8px;opacity:.8}
+.steam{position:absolute;left:0;right:0;bottom:0;height:90%;z-index:2;pointer-events:none;opacity:0}
+.steam path{fill:none;stroke:rgba(255,255,255,.42);stroke-width:46;stroke-linecap:round;filter:url(#blur);animation:rise 7s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:-2.3s;animation-duration:8s}
+.steam path:nth-child(3){animation-delay:-4.6s;animation-duration:9s}
+.steam path:nth-child(4){animation-delay:-1.2s;animation-duration:7.5s}
+.steam path:nth-child(5){animation-delay:-5.5s;animation-duration:8.5s}
+@keyframes rise{0%{transform:translateY(12%) scaleX(1);opacity:0}25%{opacity:.75}70%{opacity:.35}100%{transform:translateY(-22%) scaleX(1.25);opacity:0}}
+
+/* ---------- seasons ---------- */
+.seasons{height:100vh;height:100svh;position:relative;overflow:hidden;background:transparent}
+.seasons__inner{position:absolute;inset:0;display:grid;grid-template-columns:38vw 1fr;align-items:center;padding:0 var(--pad)}
+.seasons__left{position:relative;z-index:2}
+.seasons__roll{height:1em;overflow:hidden;font-family:var(--mincho);font-size:clamp(130px,17vw,290px);line-height:1;margin:22px 0 26px}
+.seasons__roll div{display:flex;flex-direction:column}
+.seasons__roll span{display:block;height:1em}
+.seasons__month{font-family:var(--serif);font-style:italic;font-size:22px;height:1.4em;overflow:hidden;position:relative}
+.seasons__month div{display:flex;flex-direction:column}
+.seasons__month span{height:1.4em;display:block}
+.seasons__desc{margin-top:18px;max-width:300px;height:5.8em;position:relative}
+.seasons__desc p{position:absolute;inset:0;opacity:0}
+.seasons__desc p:first-child{opacity:1}
+.seasons__stage{position:relative;height:72vh;width:100%}
+.season{position:absolute;inset:0;overflow:hidden}
+.season img{transform:scale(1.08)}
+.season:not(:first-child){clip-path:polygon(100% 0%,100% 0%,100% 100%,130% 100%)}
+.seasons__dots{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:3}
+.seasons__dots i{width:6px;height:6px;border-radius:50%;border:1px solid var(--sumi);display:block;transition:background .3s}
+.seasons__dots i.on{background:var(--sumi)}
+
+/* ---------- reserve ---------- */
+.reserve{background:var(--sand);padding:22vh var(--pad) 6vh;position:relative;overflow:hidden}
+.reserve__big{font-family:var(--serif);font-weight:300;font-size:clamp(56px,9.6vw,170px);line-height:.95;letter-spacing:-.02em}
+.reserve__big .row{display:block;overflow:hidden}
+.reserve__big .row span{display:inline-block}
+.reserve__big .r2{padding-left:16vw}
+.reserve__big em{font-style:italic;color:var(--sabi)}
+.reserve__row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4vw;margin-top:14vh;padding-top:28px;border-top:1px solid rgba(28,27,25,.25);align-items:start}
+.reserve__row h4{font-family:var(--serif);font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(28,27,25,.6);margin-bottom:12px}
+.reserve__row p{font-size:13px;line-height:2}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:22px 34px;border:1px solid var(--sumi);border-radius:99px;font-family:var(--serif);font-size:13px;letter-spacing:.32em;text-transform:uppercase;position:relative;overflow:hidden}
+.btn:before{content:"";position:absolute;inset:0;background:var(--sumi);transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.btn span,.btn .dot{position:relative}
+.btn:hover{color:var(--washi)}
+.btn:hover:before{transform:translateY(0)}
+.marquee{margin-top:16vh;white-space:nowrap;overflow:hidden;font-family:var(--mincho);font-size:clamp(60px,8vw,140px);line-height:1;color:rgba(28,27,25,.08)}
+.marquee div{display:inline-block}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:8vh;font-size:11px;letter-spacing:.14em;color:rgba(28,27,25,.62);gap:20px;flex-wrap:wrap}
+.foot b{font-family:var(--mincho);font-weight:500;font-size:16px;color:var(--sumi);margin-right:10px}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sumi);z-index:100;pointer-events:none;mix-blend-mode:difference;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:#000}
+.cursor span{opacity:0;transform:scale(.4)}
+html.no-cursor .cursor{display:none}
+
+/* ---------- mobile ---------- */
+@media (max-width:820px){
+  body{font-size:12.5px}
+  .nav{padding:20px}
+  .nav__menu a:not(.nav__cta){display:none}
+  .nav__menu{gap:18px}
+  .nav__menu a.nav__cta{padding:7px 14px;font-size:10px}
+  .nav__burger{display:block}
+  .hero__kanji{right:auto;left:50%;top:44%;transform:translate(-50%,-50%);font-size:min(56vh,76vw)}
+  .hero__vert{right:7vw;top:44%;font-size:12px;letter-spacing:.4em}
+  .hero__rule{display:none}
+  .hero__foot{bottom:28px;flex-direction:column;align-items:flex-start;gap:14px}
+  .hero__meta{text-align:left}
+  .hero__scroll{left:auto;right:20px;bottom:28px}
+  .prologue{grid-template-columns:1fr;padding:16vh 22px 16vh;gap:9vh}
+  .prologue__en{font-size:12.4vw;margin-top:0}
+  .prologue__facts{gap:28px;margin-top:6vh}
+  .prologue__facts div b{font-size:36px}
+  .prologue__jp{height:430px;justify-self:end;font-size:16px;margin-top:0}
+  .bath__media img{object-position:50% 70%}
+  .prologue__fig{margin-top:0;width:72%}
+  .rooms__head{top:11vh;left:22px}
+  .rooms__track{padding:0 10vw 0 22px;gap:7vw;align-items:center;padding-top:14vh}
+  .room,.room:nth-child(even){width:74vw;margin-bottom:0}
+  .rooms__bar{left:22px;right:22px}
+  .dinner{padding:16vh 22px}
+  .dinner__big{font-size:34vw}
+  .dinner__grid{display:flex;flex-direction:column;margin-top:-4vw}
+  .dinner__main{order:1}.dinner__side{order:2}.dinner__text{order:3}
+  .dinner__main{aspect-ratio:4/5}
+  .dinner__side{width:56%;margin:-10vh 0 0 auto;position:relative}
+  .dinner__text{margin-top:6vh}
+  .menu{grid-template-columns:1fr 1fr;margin-top:10vh}
+  .menu li{min-height:0;padding:18px 0 18px;border-right:0;border-bottom:1px solid rgba(28,27,25,.1)}
+  .bath__media{clip-path:inset(22% 40% 22% 40% round 300px)}
+  .bath__kanji{font-size:90vw}
+  .bath__copy{bottom:20vh;right:22px;left:22px}
+  .bath__temp{bottom:6vh;right:auto;left:22px;text-align:left}
+  .seasons__inner{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding:12vh 22px 6vh;gap:3vh}
+  .seasons__roll{font-size:30vw;margin:10px 0 12px}
+  .seasons__left{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:end}
+  .seasons__left .label{grid-column:1/3}
+  .seasons__roll{grid-row:2;grid-column:1}
+  .seasons__meta{grid-row:2;grid-column:2;padding-bottom:16px}
+  .seasons__desc{display:none}
+  .seasons__stage{height:auto;aspect-ratio:4/4.6}
+  .seasons__dots{right:12px;top:auto;bottom:4vh;transform:none;flex-direction:row}
+  .reserve{padding:16vh 22px 5vh}
+  .reserve__big{font-size:15vw}
+  .reserve__big .r2{padding-left:10vw}
+  .reserve__row{grid-template-columns:1fr;gap:28px}
+  .cursor{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .curtain{display:none} .steam path,.hero__scroll i{animation:none} }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="curtain" aria-hidden="true">
+  <div class="curtain__foam"></div>
+  <div class="curtain__sand">
+    <div class="curtain__mark"><b>汀</b><span class="count">000</span></div>
+    <div class="curtain__line"><i></i></div>
+  </div>
+</div>
+
+<div class="cursor"><span>View</span></div>
+
+<header class="nav">
+  <a href="#hero" class="nav__logo"><b>汀</b><span>TEI</span></a>
+  <nav class="nav__menu">
+    <a href="#rooms">Rooms</a><a href="#dinner">Dining</a><a href="#bath">Bath</a><a href="#seasons">Seasons</a>
+    <a href="#reserve" class="nav__cta"><i class="dot"></i>Reserve</a>
+    <span class="nav__burger"></span>
+  </nav>
+</header>
+
+<main>
+  <!-- 01 HERO -->
+  <section class="hero sec" id="hero">
+    <div class="hero__media"><img src="https://images.unsplash.com/photo-1723525633352-fcfc71808660?w=2400&q=80&auto=format&fit=crop" alt="夜明けの入り江と岬"></div>
+    <div class="hero__rule"></div>
+    <div class="hero__vert" data-split>海と陸のあいだ、七つの部屋。</div>
+    <h1 class="hero__kanji"><span>汀</span></h1>
+    <div class="hero__foot">
+      <div class="hero__name"><span class="caps">Tei</span><span class="it">seven rooms at the water's edge</span></div>
+      <div class="hero__meta">A FICTIONAL COVE, IZU<br>34°N — 138°E</div>
+    </div>
+    <div class="hero__scroll"><i></i></div>
+  </section>
+
+  <!-- 02 PROLOGUE -->
+  <section class="prologue sec" id="prologue">
+    <div>
+      <div class="label"><i>序</i>Prologue</div>
+      <h2 class="prologue__en reveal">Between the sea<br>and the land,<br>a thin <em>line</em> of sand.</h2>
+      <div class="prologue__facts">
+        <div><b data-count="7">0</b><span>部屋 / ROOMS</span></div>
+        <div><b data-count="36.5" data-dec="1">0</b><span>湯 / °C</span></div>
+        <div><b data-count="0">0</b><span>テレビ / TV</span></div>
+      </div>
+    </div>
+    <p class="prologue__jp" data-split>海と陸のあいだに、ひと筋の砂がある。<br>潮が満ちれば消え、引けばまた現れる。<br>その揺らぐ境目に、<br>私たちは七つの部屋をつくりました。<br>聞こえるのは、波の音だけです。<br><span class="sign">宿主より</span></p>
+    <div>
+      <figure class="prologue__fig"><img src="https://images.unsplash.com/photo-1658467930659-7734977771d7?w=1400&q=80&auto=format&fit=crop" alt="朝の波打ち際"></figure>
+      <p class="prologue__cap">05:42 — 宿の前の浜、引き潮の朝</p>
+    </div>
+  </section>
+
+  <!-- 03 ROOMS -->
+  <section class="rooms sec" id="rooms">
+    <div class="rooms__head">
+      <div class="label"><i>七室</i>Rooms</div>
+      <h2 class="rooms__title">七つの部屋<span class="it">Seven rooms, each named for the water.</span></h2>
+    </div>
+    <div class="rooms__track">
+      <article class="room"><span class="room__no">01</span><div class="room__fig"><img src="https://images.unsplash.com/photo-1621042996239-6a5df7ecad5f?w=1400&q=80&auto=format&fit=crop" alt="海の見える窓辺の部屋"></div><div class="room__cap"><div><span class="room__k">潮</span><span class="room__n">Ushio</span></div><div class="room__spec">52㎡ · 海側<br>檜の内湯</div></div></article>
+      <article class="room"><span class="room__no">02</span><div class="room__fig"><img src="https://images.unsplash.com/photo-1789223804862-2e69ce5a9150?w=1400&q=80&auto=format&fit=crop" alt="障子越しの海"></div><div class="room__cap"><div><span class="room__k">凪</span><span class="room__n">Nagi</span></div><div class="room__spec">38㎡ · 障子と海<br>広縁つき</div></div></article>
+      <article class="room"><span class="room__no">03</span><div class="room__fig"><img src="https://images.unsplash.com/photo-1758605601082-172c192d0b50?w=1400&q=80&auto=format&fit=crop" alt="額縁のような窓と海"></div><div class="room__cap"><div><span class="room__k">汐</span><span class="room__n">Shio</span></div><div class="room__spec">44㎡ · 額縁窓<br>読書の椅子</div></div></article>
+      <article class="room"><span class="room__no">04</span><div class="room__fig"><img src="https://images.unsplash.com/photo-1714383522748-d3f8d9c4178e?w=1400&q=80&auto=format&fit=crop" alt="座卓と海の見える和室"></div><div class="room__cap"><div><span class="room__k">磯</span><span class="room__n">Iso</span></div><div class="room__spec">40㎡ · 畳と座卓<br>角部屋</div></div></article>
+      <article class="room"><span class="room__no">05</span><div class="room__fig"><img src="https://images.unsplash.com/photo-1767839507904-46980ac12d53?w=1400&q=80&auto=format&fit=crop" alt="朝の光が差す障子"></div><div class="room__cap"><div><span class="room__k">澪</span><span class="room__n">Mio</span></div><div class="room__spec">36㎡ · 東向き<br>朝の光</div></div></article>
+      <article class="room"><span class="room__no">06</span><div class="room__fig"><img src="https://images.unsplash.com/photo-1759310706740-e486ec5622c9?w=1400&q=80&auto=format&fit=crop" alt="縁側の先の庭"></div><div class="room__cap"><div><span class="room__k">渚</span><span class="room__n">Nagisa</span></div><div class="room__spec">48㎡ · 庭と縁側<br>離れ</div></div></article>
+      <article class="room"><span class="room__no">07</span><div class="room__fig"><img src="https://images.unsplash.com/photo-1688047974819-a8a680ecc7f8?w=1400&q=80&auto=format&fit=crop" alt="障子に映る木の影"></div><div class="room__cap"><div><span class="room__k">霞</span><span class="room__n">Kasumi</span></div><div class="room__spec">34㎡ · 紙と影<br>おひとり様</div></div></article>
+    </div>
+    <div class="rooms__bar"><span class="cur">01</span><span class="track"><i></i></span><span>07</span></div>
+  </section>
+
+  <!-- 04 DINNER -->
+  <section class="dinner sec" id="dinner">
+    <div class="label"><i>夕餉</i>Evening table</div>
+    <h2 class="dinner__big"><span class="w"><span>夕</span></span><span class="w"><span>餉</span></span></h2>
+    <div class="dinner__grid">
+      <div class="dinner__side"><div class="fig"><img src="https://images.unsplash.com/photo-1587560555570-4d3f84dcee05?w=1200&q=80&auto=format&fit=crop" alt="青磁の器"></div><p>器は、すべて近くの窯から。</p></div>
+      <div class="dinner__main"><img src="https://images.unsplash.com/photo-1791620050914-9822a7a1eb46?w=2000&q=80&auto=format&fit=crop" alt="八寸の盛り付け"></div>
+      <div class="dinner__text"><span class="it">What the boats bring in at four, we serve at seven.</span><p>朝の港にあがった魚と、裏の畑の野菜だけで組み立てる、七品の夕餉。</p></div>
+    </div>
+    <ol class="menu">
+      <li><span class="n">i.</span><span class="k">先付</span><span class="e">Sakizuke</span></li>
+      <li><span class="n">ii.</span><span class="k">椀物</span><span class="e">Wanmono</span></li>
+      <li><span class="n">iii.</span><span class="k">造里</span><span class="e">Tsukuri</span></li>
+      <li><span class="n">iv.</span><span class="k">八寸</span><span class="e">Hassun</span></li>
+      <li><span class="n">v.</span><span class="k">焼物</span><span class="e">Yakimono</span></li>
+      <li><span class="n">vi.</span><span class="k">食事</span><span class="e">Shokuji</span></li>
+      <li><span class="n">vii.</span><span class="k">水菓子</span><span class="e">Mizugashi</span></li>
+    </ol>
+  </section>
+
+  <!-- 05 BATH -->
+  <section class="bath sec" id="bath">
+    <div class="bath__media"><img src="https://images.unsplash.com/photo-1708250981209-4fcdbeca6db3?w=2400&q=80&auto=format&fit=crop" alt="海を望む木の湯船"></div>
+    <div class="bath__kanji">湯</div>
+    <svg class="steam" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter></defs>
+      <path d="M300 820 C 260 700, 340 620, 300 520 S 260 360, 310 240"/>
+      <path d="M420 820 C 380 700, 460 600, 410 480 S 380 320, 440 200"/>
+      <path d="M560 820 C 600 700, 520 620, 570 500 S 610 360, 560 250"/>
+      <path d="M680 820 C 640 720, 720 640, 690 540 S 650 400, 700 300"/>
+      <path d="M500 820 C 470 720, 540 660, 500 560 S 470 420, 520 320"/>
+    </svg>
+    <div class="bath__copy">
+      <div class="label" style="margin-bottom:26px"><i>湯</i>The bath</div>
+      <span class="it">Salt water, warmed by the earth.</span>
+      <p>源泉かけ流しの湯船は、海に向かって一つだけ。湯気の向こうで、潮の満ち引きが時間を教えてくれます。</p>
+    </div>
+    <div class="bath__temp"><b class="temp">36.5°</b><span>源泉 / SPRING · 24h</span></div>
+  </section>
+
+  <!-- 06 SEASONS -->
+  <section class="seasons sec" id="seasons">
+    <div class="seasons__inner">
+      <div class="seasons__left">
+        <div class="label"><i>四季</i>Seasons</div>
+        <div class="seasons__roll"><div><span>春</span><span>夏</span><span>秋</span><span>冬</span></div></div>
+        <div class="seasons__meta">
+          <div class="seasons__month"><div><span>March — May</span><span>June — August</span><span>September — November</span><span>December — February</span></div></div>
+          <div class="seasons__desc">
+            <p>岬の山桜が、海に向かって散る。朝の浜には、花びらの線ができます。</p>
+            <p>松の影が濃くなる季節。夕方、岩場まで歩いて潮の香りを。</p>
+            <p>入り江の奥が色づき、水は一年でいちばん澄みます。</p>
+            <p>雪の朝、湯船から見る海は、音のない灰色です。</p>
+          </div>
+        </div>
+      </div>
+      <div class="seasons__stage">
+        <div class="season"><img src="https://images.unsplash.com/photo-1649145246414-0f3b7dcd8417?w=2000&q=80&auto=format&fit=crop" alt="海と桜"></div>
+        <div class="season"><img src="https://images.unsplash.com/photo-1776423257852-5351ad76fa81?w=2000&q=80&auto=format&fit=crop" alt="松と岩場の海"></div>
+        <div class="season"><img src="https://images.unsplash.com/photo-1583599507487-eea43bae3604?w=2000&q=80&auto=format&fit=crop" alt="紅葉と澄んだ水"></div>
+        <div class="season"><img src="https://images.unsplash.com/photo-1774335833741-cf7e596ad872?w=2000&q=80&auto=format&fit=crop" alt="雪の降る海辺"></div>
+      </div>
+    </div>
+    <div class="seasons__dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- 07 RESERVE -->
+  <section class="reserve sec" id="reserve">
+    <div class="label"><i>ご予約</i>Reservations</div>
+    <h2 class="reserve__big" style="margin-top:6vh"><span class="row"><span>Seven rooms.</span></span><span class="row r2"><span>One <em>shoreline.</em></span></span></h2>
+    <div class="reserve__row">
+      <div><h4>Stay</h4><p>一泊二食 / 二名様より<br>チェックイン 15:00 — アウト 11:00</p></div>
+      <div><h4>Access</h4><p>伊豆の架空の入り江<br>最寄り駅より送迎 20分</p></div>
+      <div><h4>Season</h4><p>ご予約は三か月前の一日から。<br>小学生以下のお客様はご遠慮ください。</p></div>
+      <a href="#reserve" class="btn"><i class="dot"></i><span>Check dates</span></a>
+    </div>
+    <div class="marquee"><div>汀 — seven rooms at the water's edge — 汀 — seven rooms at the water's edge — </div><div>汀 — seven rooms at the water's edge — 汀 — seven rooms at the water's edge — </div></div>
+    <footer class="foot"><span><b>汀</b>TEI — a fictional inn. 架空の宿です。</span><span>Photos: Unsplash</span><span>Concept work by yuki web</span></footer>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+(() => {
+gsap.registerPlugin(ScrollTrigger, SplitText);
+const REEL = new URLSearchParams(location.search).has('reel');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = matchMedia('(hover: none)').matches;
+const mobile = () => innerWidth <= 820;
+if (REEL || isTouch) document.documentElement.classList.add('no-cursor');
+history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+
+const lenis = new Lenis({ lerp: 0.09 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+window.lenis = lenis;
+lenis.stop();
+
+const $ = (s, r = document) => r.querySelector(s);
+// static film grain: one small canvas tile (cheap to composite, does not move)
+(() => { const c = document.createElement('canvas'); c.width = c.height = 400; const x = c.getContext('2d'), d = x.createImageData(400, 400);
+  for (let i = 0; i < d.data.length; i += 4) { const w = Math.random() < .5 ? 0 : 255; d.data[i] = d.data[i+1] = d.data[i+2] = w; d.data[i+3] = Math.random() * 10; }
+  x.putImageData(d, 0, 0); document.querySelector('.grain').style.backgroundImage = `url(${c.toDataURL()})`; })();
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// split Japanese text into char spans (keeps <br> and nested spans)
+function splitChars(el) {
+  const walk = (node) => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        [...n.textContent].forEach(c => {
+          const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+  };
+  walk(el);
+  return $$('.ch', el);
+}
+
+const ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete && i.naturalWidth ? i.decode().catch(()=>{}) : new Promise(r => { i.onload = () => i.decode().then(r, r); i.onerror = r; })));
+})();
+window.__reel = { lenis, ready, sections: [] };
+
+/* ---------------- wave curtain ---------------- */
+const sand = $('.curtain__sand'), foam = $('.curtain__foam');
+function waveClip(el, p, phase, slant) {
+  // p: 0 = fully covered, 1 = fully gone. Edge sweeps right -> left with a soft sine shoreline.
+  const W = innerWidth, H = innerHeight, N = 36, amp = Math.min(W, H) * 0.035;
+  const span = W + slant + amp * 2 + 40;
+  const base = W + amp + 20 - p * span;          // x of the edge at the top
+  let pts = ['0px 0px'];
+  for (let i = 0; i <= N; i++) {
+    const y = H * i / N;
+    const x = base + slant * (i / N) + amp * Math.sin(i / N * Math.PI * 2.2 + phase) + amp * .4 * Math.sin(i / N * Math.PI * 7 + phase * 1.7);
+    pts.push(`${x.toFixed(1)}px ${y.toFixed(1)}px`);
+  }
+  pts.push(`0px ${H}px`);
+  el.style.clipPath = `polygon(${pts.join(',')})`;
+}
+function intro() {
+  const tl = gsap.timeline({ onComplete: () => { $('.curtain').style.display = 'none'; lenis.start(); } });
+  const st = { a: 0, b: 0, ph: 0 };
+  const slant = () => innerWidth * (mobile() ? .5 : .28);
+  const draw = () => { waveClip(sand, st.a, st.ph, slant()); waveClip(foam, st.b, st.ph + 1.3, slant()); };
+  draw();
+  if (!REEL) {
+    const c = { v: 0 };
+    tl.to('.curtain__line i', { scaleX: 1, duration: 1.3, ease: 'power2.inOut' }, 0)
+      .to(c, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => $('.count').textContent = String(Math.round(c.v)).padStart(3, '0') }, 0)
+      .to('.curtain__mark, .curtain__line', { opacity: 0, duration: .4, ease: 'power1.out' }, 1.45);
+  } else {
+    gsap.set('.curtain__mark, .curtain__line', { opacity: 0 });
+  }
+  const t0 = REEL ? 0 : 1.6;
+  const wEase = REEL ? 'power2.out' : 'power3.inOut', wDur = REEL ? 2.1 : 1.7;
+  tl.to(st, { a: 1, duration: wDur, ease: wEase, onUpdate: draw }, t0)
+    .to(st, { b: 1, duration: wDur, ease: wEase, onUpdate: draw }, t0 + .22)
+    .to(st, { ph: 2.4, duration: 2, ease: 'none', onUpdate: draw }, t0)
+    .fromTo('.hero__media img', { scale: 1.22 }, { scale: 1, duration: 3.2, ease: 'power3.out' }, t0)
+    .fromTo('.hero__kanji span', { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 8, filter: 'blur(14px)' }, { clipPath: 'inset(0% 0% 0% 0%)', yPercent: 0, filter: 'blur(0px)', duration: 1.8, ease: 'power3.out' }, t0 + .75)
+    .fromTo('.hero__rule', { scaleY: 0 }, { scaleY: 1, duration: 1.4, ease: 'power3.inOut' }, t0 + 1.0)
+    .fromTo(heroChars, { opacity: 0, yPercent: -40, filter: 'blur(6px)' }, { opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: .9, stagger: .06, ease: 'power2.out' }, t0 + 1.1)
+    .fromTo('.hero__foot > *, .nav', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.1, stagger: .08, ease: 'power2.out' }, t0 + 1.3);
+  return tl;
+}
+let heroChars;
+
+/* ---------------- scroll scenes ---------------- */
+function scenes() {
+  const mm = gsap.matchMedia();
+
+  // 01 hero -> framed
+  gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=85%', scrub: .6, pin: true, anticipatePin: 1 } })
+    .fromTo('.hero__media', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: () => mobile() ? 'inset(10% 5% 14% 5% round 18px)' : 'inset(9% 7% 9% 7% round 26px)', ease: 'none' }, 0)
+    .to('.hero__media img', { scale: 1.12, ease: 'none' }, 0)
+    .to('.hero__kanji', { yPercent: -18, ease: 'none' }, 0)
+    .to('.hero__vert, .hero__rule', { yPercent: -30, opacity: 0, ease: 'none' }, 0)
+    .to('.hero__foot, .hero__scroll', { opacity: 0, ease: 'none', duration: .4 }, 0);
+
+  // 02 prologue
+  SplitText.create('.prologue__en', { type: 'lines', mask: 'lines', autoSplit: true,
+    onSplit: s => gsap.from(s.lines, { yPercent: 110, duration: 1.3, ease: 'power4.out', stagger: .1, scrollTrigger: { trigger: '.prologue__en', start: 'top 82%' } }) });
+  const pj = splitChars($('.prologue__jp'));
+  gsap.fromTo(pj, { opacity: 0, yPercent: -60, filter: 'blur(8px)' }, { opacity: 1, yPercent: 0, filter: 'blur(0px)', ease: 'power2.out', stagger: .045, duration: .8,
+    scrollTrigger: { trigger: '.prologue__jp', start: 'top 72%' } });
+  gsap.fromTo('.prologue__fig', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'power4.inOut', scrollTrigger: { trigger: '.prologue__fig', start: 'top 85%' } });
+  gsap.fromTo('.prologue__fig img', { yPercent: -10 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.prologue__fig', start: 'top bottom', end: 'bottom top', scrub: true } });
+  $$('[data-count]').forEach(el => {
+    const to = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, o = { v: 0 };
+    gsap.to(o, { v: to, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onUpdate: () => el.textContent = o.v.toFixed(dec) });
+  });
+
+  // 03 rooms — pinned horizontal
+  const track = $('.rooms__track');
+  const dist = () => track.scrollWidth - innerWidth;
+  const hTween = gsap.to(track, { x: () => -dist(), ease: 'none',
+    scrollTrigger: { trigger: '#rooms', start: 'top top', end: () => '+=' + dist() * 1.35, pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: s => { gsap.set('.rooms__bar .track i', { scaleX: s.progress }); $('.rooms__bar .cur').textContent = String(Math.min(7, 1 + Math.floor(s.progress * 7))).padStart(2, '0'); } } });
+  $$('.room').forEach(r => {
+    gsap.fromTo($('img', r), { xPercent: -14 }, { xPercent: 4, ease: 'none', scrollTrigger: { trigger: r, containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true } });
+    gsap.from($('.room__cap', r), { opacity: 0, y: 20, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: r, containerAnimation: hTween, start: 'left 85%' } });
+  });
+  gsap.to('.rooms__head', { opacity: 0, x: -60, ease: 'none', scrollTrigger: { trigger: '#rooms', start: 'top top', end: () => '+=' + innerWidth * .5, scrub: true } });
+
+  // 04 dinner
+  gsap.from('.dinner__big .w span', { yPercent: 100, duration: 1.5, ease: 'power4.out', stagger: .14, scrollTrigger: { trigger: '.dinner__big', start: 'top 80%' } });
+  gsap.fromTo('.dinner__big', { xPercent: 0 }, { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '#dinner', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.dinner__main', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'power4.inOut', scrollTrigger: { trigger: '.dinner__main', start: 'top 82%' } });
+  gsap.fromTo('.dinner__main img', { yPercent: -12, scale: 1.15 }, { yPercent: 2, scale: 1, ease: 'none', scrollTrigger: { trigger: '.dinner__main', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.dinner__side .fig', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power4.inOut', scrollTrigger: { trigger: '.dinner__side', start: 'top 88%' } });
+  gsap.fromTo('.dinner__side', { yPercent: 18 }, { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.dinner__grid', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.menu li', { opacity: 0, y: 30, duration: 1, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '.menu', start: 'top 88%' } });
+
+  // 05 bath — slit opens to full
+  const temp = { v: 14 };
+  gsap.timeline({ scrollTrigger: { trigger: '#bath', start: 'top top', end: '+=140%', pin: true, scrub: .8, anticipatePin: 1 } })
+    .fromTo('.bath__media', { clipPath: () => mobile() ? 'inset(22% 40% 22% 40% round 300px)' : 'inset(14% 47% 14% 47% round 300px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+    .to('.bath__media img', { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
+    .to('.bath__kanji', { scale: 1.6, opacity: 0, ease: 'power2.in', duration: .8 }, 0)
+    .to('.steam', { opacity: 1, duration: .5 }, .45)
+    .from('.bath__copy > *', { opacity: 0, y: 40, stagger: .08, duration: .4 }, .6)
+    .from('.bath__temp', { opacity: 0, y: 40, duration: .4 }, .7)
+    .to(temp, { v: 36.5, duration: .5, ease: 'none', onUpdate: () => $('.temp').textContent = temp.v.toFixed(1) + '°' }, .7)
+    .to({}, { duration: .25 });
+
+  // 06 seasons — pinned, colour + wave wipes
+  const seasonBg = ['#EFE6E2', '#E1EAE5', '#EEE2D2', '#E5E7E9'];
+  const layers = $$('.season'), dots = $$('.seasons__dots i'), descs = $$('.seasons__desc p');
+  gsap.set(document.documentElement, { '--bg': seasonBg[0] });
+  const stl = gsap.timeline({ scrollTrigger: { trigger: '#seasons', start: 'top top', end: '+=300%', pin: true, scrub: .8, anticipatePin: 1,
+    onUpdate: s => { const i = Math.min(3, Math.round(s.progress * 3)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); } } });
+  stl.to({}, { duration: .3 });
+  for (let i = 1; i < 4; i++) {
+    const at = (i - 1) * 1 + .3;
+    stl.fromTo(layers[i], { clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 130% 100%)' }, { clipPath: 'polygon(-30% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: .7, ease: 'power2.inOut' }, at)
+       .fromTo($('img', layers[i]), { scale: 1.25, xPercent: 6 }, { scale: 1.08, xPercent: 0, duration: .9, ease: 'power2.out' }, at)
+       .to(document.documentElement, { '--bg': seasonBg[i], duration: .7, ease: 'none' }, at)
+       .to('.seasons__roll div', { yPercent: -25 * i, duration: .6, ease: 'power3.inOut' }, at + .05)
+       .to('.seasons__month div', { yPercent: -25 * i, duration: .6, ease: 'power3.inOut' }, at + .1)
+       .to(descs[i - 1], { opacity: 0, duration: .25 }, at)
+       .to(descs[i], { opacity: 1, duration: .3 }, at + .35);
+  }
+  stl.to({}, { duration: .3 });
+  // background back to washi for reserve
+  ScrollTrigger.create({ trigger: '#reserve', start: 'top bottom', end: 'top 40%', scrub: true,
+    animation: gsap.fromTo(document.documentElement, { '--bg': seasonBg[3] }, { '--bg': '#E9E3D8', ease: 'none', immediateRender: false }) });
+  ScrollTrigger.create({ trigger: '#seasons', start: 'top bottom', end: 'top top', scrub: true,
+    animation: gsap.fromTo(document.documentElement, { '--bg': '#F6F3EC' }, { '--bg': seasonBg[0], ease: 'none', immediateRender: false }) });
+
+  // 07 reserve
+  gsap.from('.reserve__big .row span', { yPercent: 105, duration: 1.4, ease: 'power4.out', stagger: .14, scrollTrigger: { trigger: '.reserve__big', start: 'top 82%' } });
+  gsap.from('.reserve__row > *', { opacity: 0, y: 24, duration: 1, stagger: .08, ease: 'power2.out', scrollTrigger: { trigger: '.reserve__row', start: 'top 90%' } });
+  gsap.to('.marquee div', { xPercent: -100, duration: 40, ease: 'none', repeat: -1 });
+
+  // nav colour
+  let navHero = null, navBath = null;
+  navHero = ScrollTrigger.create({ trigger: '#hero', start: 'top bottom', end: () => '+=' + innerHeight * 1.25, onToggle: () => navSet() });
+  navBath = ScrollTrigger.create({ trigger: '#bath', start: 'top 60px', end: 'bottom 60px', onToggle: () => navSet() });
+  function navSet() { if (!navHero || !navBath) return;  $('.nav').classList.toggle('is-dark', !(navHero.isActive || navBath.isActive)); }
+  ScrollTrigger.addEventListener('scrollEnd', navSet); lenis.on('scroll', navSet); ScrollTrigger.addEventListener('refresh', navSet); window.__navSet = navSet;
+
+  // section positions for the recorder
+  const names = ['hero', 'prologue', 'rooms', 'dinner', 'bath', 'seasons', 'reserve'];
+  const update = () => { window.__reel.sections = names.map(n => { let el = document.getElementById(n); if (el.parentElement.classList.contains('pin-spacer')) el = el.parentElement; return { name: n, y: Math.round(el.getBoundingClientRect().top + (lenis.scroll || scrollY)) }; }); };
+  ScrollTrigger.addEventListener('refresh', update);
+}
+
+/* ---------------- cursor ---------------- */
+function cursor() {
+  if (REEL || isTouch) return;
+  const c = $('.cursor'), qx = gsap.quickTo(c, 'x', { duration: .45, ease: 'power3' }), qy = gsap.quickTo(c, 'y', { duration: .45, ease: 'power3' });
+  addEventListener('mousemove', e => { qx(e.clientX); qy(e.clientY); });
+  $$('.room__fig, .dinner__main').forEach(el => {
+    el.addEventListener('mouseenter', () => { gsap.to(c, { width: 84, height: 84, margin: '-42px 0 0 -42px', duration: .5, ease: 'power3' }); gsap.to('.cursor span', { opacity: 1, scale: 1, duration: .4 }); });
+    el.addEventListener('mouseleave', () => { gsap.to(c, { width: 10, height: 10, margin: '-5px 0 0 -5px', duration: .5, ease: 'power3' }); gsap.to('.cursor span', { opacity: 0, scale: .4, duration: .3 }); });
+  });
+}
+
+/* ---------------- boot ---------------- */
+heroChars = splitChars($('.hero__vert'));
+gsap.set('.hero__kanji span', { clipPath: 'inset(0% 0% 100% 0%)' });
+gsap.set(heroChars, { opacity: 0 });
+gsap.set('.hero__foot > *, .nav', { opacity: 0 });
+ready.then(() => {
+  scenes();
+  cursor();
+  ScrollTrigger.refresh();
+  window.__navSet && window.__navSet();
+  if (RM) { $('.curtain').style.display = 'none'; gsap.set('.hero__kanji span, .hero__foot > *, .nav, .hero__rule', { clearProps: 'all', opacity: 1 }); gsap.set(heroChars, { opacity: 1 }); lenis.start(); }
+  else intro();
+  if (REEL) lenis.start();
+});
+addEventListener('resize', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
